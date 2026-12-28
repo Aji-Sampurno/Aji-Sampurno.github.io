@@ -50,7 +50,7 @@ export const profile: ProfileData = {
   name: 'Aji Sampurno',
   handle: '@Aji-Sampurno',
   brand: 'Aji Sampurno',
-  avatar: 'https://github.com/Aji-Sampurno.png',
+  avatar: '/images/avatar-cutout.png',
   role: {
     id: 'Web & Android Developer',
     en: 'Web & Android Developer',
