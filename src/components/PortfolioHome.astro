@@ -12,45 +12,55 @@ const { lang } = Astro.props;
 const t = getTranslations(lang);
 ---
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-main">
+<section class="hero editorial-hero">
+  <div class="container editorial-grid">
+    <div class="editorial-portrait-col">
+      <div class="editorial-portrait-frame">
+        <div class="editorial-portrait-aura" aria-hidden="true"></div>
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          class="editorial-portrait-img"
+          width="420"
+          height="525"
+          loading="eager"
+        />
+        <div class="editorial-portrait-fade" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="editorial-content">
       {profile.availability.active && (
-        <div class="status-pill">
+        <div class="editorial-meta-row">
           <span class="status-dot" aria-hidden="true"></span>
           <span>{profile.availability.label[lang]}</span>
         </div>
       )}
 
-      <p class="hero-greeting">{profile.greeting[lang]}</p>
-      <h1 class="hero-name">{profile.name}</h1>
-      <p class="hero-role">{profile.role[lang]}</p>
-      <p class="hero-bio">{profile.bio[lang]}</p>
+      <p class="editorial-kicker">
+        {profile.role[lang]} · {profile.location[lang]}
+      </p>
+
+      <h1 class="editorial-name">
+        <span class="editorial-greeting">{profile.greeting[lang]}</span>
+        {profile.name}
+      </h1>
+
+      <p class="editorial-bio">{profile.bio[lang]}</p>
 
       <div class="hero-actions">
         <a href="#work" class="btn btn-primary">{t.hero.viewWork}</a>
         <a href="#contact" class="btn btn-secondary">{t.hero.contactMe}</a>
       </div>
 
-      <div class="hero-socials">
+      <div class="editorial-socials">
         {profile.socials.map((social) => (
-          <a href={social.href} target="_blank" rel="noopener noreferrer" class="hero-social-pill">
-            {social.label} ↗
+          <a href={social.href} target="_blank" rel="noopener noreferrer" class="editorial-social-link">
+            <span>{social.label}</span>
+            <span aria-hidden="true">↗</span>
           </a>
         ))}
       </div>
-    </div>
-
-    <div class="hero-portrait-wrap">
-      <div class="hero-portrait-glow" aria-hidden="true"></div>
-      <img
-        src={profile.avatar}
-        alt={profile.name}
-        class="hero-portrait"
-        width="320"
-        height="320"
-        loading="eager"
-      />
     </div>
   </div>
 </section>
