@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { getTranslations } from '../i18n/ui';
+import { getHomePath, withBase, type Lang } from '../utils/paths';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alternateUrl: string;
+}
+
+const { lang, title, description, alternateUrl } = Astro.props;
+const t = getTranslations(lang);
+const pageTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${t.siteTitleSuffix}`;
+const pageDescription = description || profile.bio[lang];
+const homeUrl = getHomePath(lang);
+const idUrl = lang === 'id' ? Astro.url.pathname : alternateUrl;
+const enUrl = lang === 'en' ? Astro.url.pathname : alternateUrl;
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={homeUrl} class="brand">{profile.brand}</a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href={`${homeUrl}#work`}>{t.nav.work}</a>
+          <a href={`${homeUrl}#about`}>{t.nav.about}</a>
+          <a href={`${homeUrl}#contact`}>{t.nav.contact}</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label={t.nav.switchLang}>
+            <a href={idUrl} class={lang === 'id' ? 'active' : ''} aria-current={lang === 'id' ? 'page' : undefined}>
+              ID
+            </a>
+            <a href={enUrl} class={lang === 'en' ? 'active' : ''} aria-current={lang === 'en' ? 'page' : undefined}>
+              EN
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label={t.nav.toggleTheme}
+            title={t.nav.toggleTheme}
+          >
+            <svg
+              class="theme-icon-moon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg
+              class="theme-icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {currentYear} {profile.name}. {t.footer.rights}</span>
+        <span>{t.footer.builtWith}</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          const current = document.documentElement.getAttribute('data-theme') || 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      })();
+    </script>
+  </body>
+</html>

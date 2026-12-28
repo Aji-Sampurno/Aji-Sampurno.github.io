@@ -1,0 +1,97 @@
+---
+import type { ProjectItem } from '../data/projects';
+import { getTranslations } from '../i18n/ui';
+import { getHomePath, withBase, type Lang } from '../utils/paths';
+
+interface Props {
+  lang: Lang;
+  project: ProjectItem;
+}
+
+const { lang, project } = Astro.props;
+const t = getTranslations(lang);
+const homeWorkUrl = `${getHomePath(lang)}#work`;
+---
+
+<article class="section" style="border-top: none; padding-top: 56px;">
+  <div class="container">
+    <a href={homeWorkUrl} class="detail-back">← {t.projectDetail.backToWork}</a>
+
+    <header class="detail-header">
+      <span class="eyebrow">{project.categoryLabel[lang]}</span>
+      <h1 class="detail-title">{project.title[lang]}</h1>
+      <p class="detail-summary">{project.summary[lang]}</p>
+
+      <div class="detail-meta-grid">
+        <div>
+          <div class="detail-meta-label">{t.projectDetail.year}</div>
+          <div class="detail-meta-value">{project.year}</div>
+        </div>
+        <div>
+          <div class="detail-meta-label">{t.projectDetail.role}</div>
+          <div class="detail-meta-value">{project.role[lang]}</div>
+        </div>
+        <div>
+          <div class="detail-meta-label">{t.projectDetail.category}</div>
+          <div class="detail-meta-value">{project.categoryLabel[lang]}</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-hero-visual">
+      {project.image ? (
+        <img src={withBase(project.image)} alt={project.title[lang]} style="width: 100%; height: 100%; object-fit: cover;" />
+      ) : (
+        <div
+          class="project-thumb-placeholder"
+          style={`background: linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]}); padding: 32px;`}
+        >
+          <span class="project-thumb-badge">{project.title[lang]}</span>
+          <span class="project-thumb-badge">{project.year}</span>
+        </div>
+      )}
+    </div>
+
+    <div class="detail-content-grid">
+      <div class="detail-prose">
+        <h2>{t.projectDetail.overview}</h2>
+        {project.description[lang].map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+
+        <h2 style="margin-top: 32px;">{t.projectDetail.highlights}</h2>
+        <ul class="detail-highlights">
+          {project.highlights[lang].map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="detail-sidebar-card">
+        <div>
+          <h3>{t.projectDetail.techStack}</h3>
+          <div class="tag-list" style="margin-top: 12px; margin-bottom: 0;">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        {(project.liveUrl || project.repoUrl) && (
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                {t.projectDetail.visitSite} ↗
+              </a>
+            )}
+            {project.repoUrl && (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                {t.projectDetail.viewSource} ↗
+              </a>
+            )}
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</article>

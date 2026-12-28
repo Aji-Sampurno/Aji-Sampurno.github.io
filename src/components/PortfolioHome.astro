@@ -1,0 +1,235 @@
+---
+import { profile } from '../data/profile';
+import { categories, projects } from '../data/projects';
+import { getTranslations } from '../i18n/ui';
+import { getProjectPath, withBase, type Lang } from '../utils/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<section class="hero">
+  <div class="container">
+    {profile.availability.active && (
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{profile.availability.label[lang]}</span>
+      </div>
+    )}
+
+    <h1 class="hero-title">{profile.headline[lang]}</h1>
+    <p class="hero-bio">{profile.bio[lang]}</p>
+
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">{t.hero.viewWork}</a>
+      <a href="#contact" class="btn btn-secondary">{t.hero.contactMe}</a>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <div class="container">
+    <div class="work-header">
+      <div>
+        <span class="eyebrow">{t.work.eyebrow}</span>
+        <h2 class="section-title">{t.work.heading}</h2>
+        <p class="section-subtitle">{t.work.subheading}</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label={t.work.heading}>
+        <button type="button" class="filter-btn active" data-filter="all">
+          {t.work.allCategories}
+        </button>
+        {categories.map((cat) => (
+          <button type="button" class="filter-btn" data-filter={cat.id}>
+            {cat.label[lang]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      {projects.map((project) => {
+        const detailUrl = getProjectPath(lang, project.slug);
+        return (
+          <article class="project-card" data-category={project.category}>
+            <a href={detailUrl} class="project-thumb" aria-label={project.title[lang]}>
+              {project.image ? (
+                <img src={withBase(project.image)} alt={project.title[lang]} loading="lazy" />
+              ) : (
+                <div
+                  class="project-thumb-placeholder"
+                  style={`background: linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]});`}
+                >
+                  <span class="project-thumb-badge">{project.categoryLabel[lang]}</span>
+                  <span class="project-thumb-badge">{project.year}</span>
+                </div>
+              )}
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>{project.categoryLabel[lang]}</span>
+                <span>{project.year}</span>
+              </div>
+
+              <h3 class="project-title">
+                <a href={detailUrl}>{project.title[lang]}</a>
+              </h3>
+
+              <p class="project-summary">{project.summary[lang]}</p>
+
+              <div class="tag-list">
+                {project.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+
+              <div class="project-links">
+                <a href={detailUrl} class="project-link-primary">
+                  {t.work.viewDetail} →
+                </a>
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="project-link-muted">
+                    {t.work.liveDemo} ↗
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="project-link-muted">
+                    {t.work.sourceCode} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <span class="eyebrow">{t.about.eyebrow}</span>
+    <h2 class="section-title">{t.about.heading}</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        {profile.aboutParagraphs[lang].map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <div class="skills-grid">
+        {profile.skillGroups.map((group) => (
+          <div class="skill-group">
+            <h3>{group.title[lang]}</h3>
+            <div class="tag-list" style="margin-bottom: 0;">
+              {group.items.map((item) => (
+                <span class="tag">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="experience-block">
+      <h3>{t.about.experienceHeading}</h3>
+      <div class="experience-list">
+        {profile.experience.map((exp) => (
+          <div class="experience-item">
+            <div class="experience-period">{exp.period}</div>
+            <div>
+              <h4 class="experience-role">{exp.role[lang]}</h4>
+              <p class="experience-org">{exp.organization}</p>
+              <p class="experience-summary">{exp.summary[lang]}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <span class="eyebrow">{t.contact.eyebrow}</span>
+        <h2 class="section-title">{t.contact.heading}</h2>
+        <p class="section-subtitle">{t.contact.subheading}</p>
+      </div>
+
+      <div class="contact-actions">
+        <a href={`mailto:${profile.email}`} class="btn btn-primary">
+          {t.contact.sendEmail}
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="copy-email-btn"
+          data-email={profile.email}
+          data-label-default={t.contact.copyEmail}
+          data-label-copied={t.contact.copied}
+        >
+          {t.contact.copyEmail} ({profile.email})
+        </button>
+      </div>
+
+      <div class="social-links">
+        {profile.socials.map((social) => (
+          <a href={social.href} target="_blank" rel="noopener noreferrer">
+            {social.label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || '';
+        const defaultLabel = copyBtn.getAttribute('data-label-default') || 'Copy Email';
+        const copiedLabel = copyBtn.getAttribute('data-label-copied') || 'Copied!';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = copiedLabel;
+          setTimeout(() => {
+            copyBtn.textContent = `${defaultLabel} (${email})`;
+          }, 2000);
+        } catch {
+          // Ignore clipboard errors in restricted contexts
+        }
+      });
+    }
+  })();
+</script>

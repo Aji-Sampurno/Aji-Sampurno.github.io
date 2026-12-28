@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioHome from '../../components/PortfolioHome.astro';
+import { getHomePath } from '../../utils/paths';
+---
+
+<BaseLayout lang="en" alternateUrl={getHomePath('id')}>
+  <PortfolioHome lang="en" />
+</BaseLayout>

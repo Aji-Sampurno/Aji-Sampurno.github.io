@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { projects } from '../../data/projects';
+import { getProjectPath } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  lang="id"
+  title={project.title.id}
+  description={project.summary.id}
+  alternateUrl={getProjectPath('en', project.slug)}
+>
+  <ProjectDetail lang="id" project={project} />
+</BaseLayout>
