@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#181024"/>
+      <stop offset="55%" stop-color="#281337"/>
+      <stop offset="100%" stop-color="#1c0d1f"/>
+    </linearGradient>
+    <radialGradient id="roseGlow" cx="0.25" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="0.85" cy="0.8" r="0.5">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#roseGlow)"/>
+  <rect width="800" height="500" fill="url(#violetGlow)"/>
+
+  <!-- Editorial Lookbook Frame -->
+  <rect x="64" y="52" width="672" height="396" rx="16" fill="#130b1c" fill-opacity="0.9" stroke="#f472b6" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Top Brand Header -->
+  <text x="400" y="92" text-anchor="middle" fill="#fdf2f8" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="5">ANGELA TAN</text>
+  <line x1="96" y1="112" x2="704" y2="112" stroke="#f472b6" stroke-opacity="0.2"/>
+
+  <!-- Asymmetric Lookbook Grid -->
+  <!-- Left Large Portrait Tile -->
+  <rect x="96" y="136" width="232" height="280" rx="12" fill="#2e153d" stroke="#f472b6" stroke-opacity="0.3"/>
+  <circle cx="212" cy="236" r="56" fill="#ec4899" fill-opacity="0.2" stroke="#f472b6" stroke-opacity="0.5"/>
+  <path d="M180 320C180 296 196 284 212 284C228 284 244 296 244 320" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="122" y="352" width="180" height="10" rx="5" fill="#fdf2f8" fill-opacity="0.85"/>
+  <rect x="148" y="372" width="128" height="7" rx="3.5" fill="#f472b6" fill-opacity="0.7"/>
+
+  <!-- Right Top Feature -->
+  <rect x="352" y="136" width="352" height="148" rx="12" fill="#1f112d" stroke="#a855f7" stroke-opacity="0.3"/>
+  <text x="380" y="174" fill="#f472b6" font-family="ui-monospace, Menlo, monospace" font-size="10.5" letter-spacing="2">CURATED FASHION &amp; LIFESTYLE</text>
+  <text x="380" y="212" fill="#ffffff" font-family="Georgia, serif" font-size="26" font-weight="700">Contemporary Style</text>
+  <rect x="380" y="232" width="240" height="8" rx="4" fill="#cbd5e1" fill-opacity="0.4"/>
+  <rect x="380" y="248" width="180" height="8" rx="4" fill="#cbd5e1" fill-opacity="0.28"/>
+
+  <!-- Right Bottom 2 Mini Lookbook Cards -->
+  <rect x="352" y="304" width="166" height="112" rx="12" fill="#231233" stroke="#ec4899" stroke-opacity="0.25"/>
+  <rect x="370" y="322" width="130" height="44" rx="8" fill="#ec4899" fill-opacity="0.22"/>
+  <rect x="370" y="378" width="88" height="8" rx="4" fill="#fdf2f8" fill-opacity="0.8"/>
+  <rect x="370" y="394" width="56" height="6" rx="3" fill="#f472b6" fill-opacity="0.6"/>
+
+  <rect x="538" y="304" width="166" height="112" rx="12" fill="#231233" stroke="#a855f7" stroke-opacity="0.25"/>
+  <rect x="556" y="322" width="130" height="44" rx="8" fill="#8b5cf6" fill-opacity="0.24"/>
+  <rect x="556" y="378" width="96" height="8" rx="4" fill="#fdf2f8" fill-opacity="0.8"/>
+  <rect x="556" y="394" width="64" height="6" rx="3" fill="#c084fc" fill-opacity="0.65"/>
+</svg>
