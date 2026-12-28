@@ -17,15 +17,23 @@ export interface SocialLink {
 
 export interface ProfileData {
   name: string;
+  handle: string;
   brand: string;
+  avatar: string;
+  role: LocalizedText;
   email?: string;
   location: LocalizedText;
   availability: {
     active: boolean;
     label: LocalizedText;
   };
+  greeting: LocalizedText;
   headline: LocalizedText;
   bio: LocalizedText;
+  quickStats: {
+    value: string;
+    label: LocalizedText;
+  }[];
   aboutParagraphs: {
     id: string[];
     en: string[];
@@ -40,7 +48,13 @@ export interface ProfileData {
 
 export const profile: ProfileData = {
   name: 'Aji Sampurno',
-  brand: 'aji.',
+  handle: '@Aji-Sampurno',
+  brand: 'Aji Sampurno',
+  avatar: 'https://github.com/Aji-Sampurno.png',
+  role: {
+    id: 'Web & Android Developer',
+    en: 'Web & Android Developer',
+  },
   location: {
     id: 'Indonesia',
     en: 'Indonesia',
@@ -48,18 +62,36 @@ export const profile: ProfileData = {
   availability: {
     active: true,
     label: {
-      id: 'Terbuka untuk kolaborasi & proyek baru',
-      en: 'Open to collaborations & new projects',
+      id: 'Tersedia untuk proyek & kolaborasi',
+      en: 'Available for projects & collaboration',
     },
   },
+  greeting: {
+    id: 'Halo, saya',
+    en: "Hi, I'm",
+  },
   headline: {
-    id: 'Aji Sampurno — Membangun produk web & aplikasi mobile yang rapi, cepat, dan bermanfaat.',
-    en: 'Aji Sampurno — Building web products & mobile apps that are clean, fast, and purposeful.',
+    id: 'Web & Android Developer',
+    en: 'Web & Android Developer',
   },
   bio: {
-    id: 'Pengembang web dan aplikasi Android yang berfokus pada pengembangan platform bisnis, e-commerce, serta karya digital independen.',
-    en: 'Web and Android application developer focused on building business platforms, e-commerce sites, and independent digital products.',
+    id: 'Saya membangun situs web bisnis, platform e-commerce, serta aplikasi Android independen di bawah KiminaraTech — dengan fokus pada tampilan rapi, kecepatan, dan kemudahan penggunaan.',
+    en: 'I build business websites, e-commerce platforms, and independent Android apps under KiminaraTech — focused on clean design, speed, and great usability.',
   },
+  quickStats: [
+    {
+      value: '6+',
+      label: { id: 'Karya & Proyek', en: 'Works & Projects' },
+    },
+    {
+      value: 'Web & App',
+      label: { id: 'Fokus Utama', en: 'Core Focus' },
+    },
+    {
+      value: 'KiminaraTech',
+      label: { id: 'Indie Dev', en: 'Indie Dev' },
+    },
+  ],
   aboutParagraphs: {
     id: [
       'Saya mengembangkan berbagai situs web bisnis, platform properti, e-commerce fashion & tekstil, hingga aplikasi Android yang dipublikasikan di Google Play Store.',

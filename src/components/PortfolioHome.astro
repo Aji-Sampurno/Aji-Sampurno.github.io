@@ -13,21 +13,68 @@ const t = getTranslations(lang);
 ---
 
 <section class="hero">
-  <div class="container">
-    {profile.availability.active && (
-      <div class="status-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{profile.availability.label[lang]}</span>
+  <div class="container hero-grid">
+    <div class="hero-main">
+      {profile.availability.active && (
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{profile.availability.label[lang]}</span>
+        </div>
+      )}
+
+      <p class="hero-greeting">{profile.greeting[lang]}</p>
+      <h1 class="hero-name">{profile.name}</h1>
+      <p class="hero-role">{profile.role[lang]}</p>
+      <p class="hero-bio">{profile.bio[lang]}</p>
+
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">{t.hero.viewWork}</a>
+        <a href="#contact" class="btn btn-secondary">{t.hero.contactMe}</a>
       </div>
-    )}
 
-    <h1 class="hero-title">{profile.headline[lang]}</h1>
-    <p class="hero-bio">{profile.bio[lang]}</p>
-
-    <div class="hero-actions">
-      <a href="#work" class="btn btn-primary">{t.hero.viewWork}</a>
-      <a href="#contact" class="btn btn-secondary">{t.hero.contactMe}</a>
+      <div class="hero-socials">
+        {profile.socials.map((social) => (
+          <a href={social.href} target="_blank" rel="noopener noreferrer" class="hero-social-pill">
+            {social.label} ↗
+          </a>
+        ))}
+      </div>
     </div>
+
+    <aside class="profile-card" aria-label={profile.name}>
+      <div class="profile-card-glow" aria-hidden="true"></div>
+      <div class="profile-card-header">
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          class="profile-avatar"
+          width="88"
+          height="88"
+          loading="eager"
+        />
+        <div>
+          <div class="profile-card-name">{profile.name}</div>
+          <div class="profile-card-handle">{profile.handle}</div>
+          <div class="profile-card-location">📍 {profile.location[lang]}</div>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        {profile.quickStats.map((stat) => (
+          <div class="profile-stat">
+            <div class="profile-stat-value">{stat.value}</div>
+            <div class="profile-stat-label">{stat.label[lang]}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="profile-card-tags">
+        <span class="tag">Web Development</span>
+        <span class="tag">Android</span>
+        <span class="tag">E-Commerce</span>
+        <span class="tag">UI Design</span>
+      </div>
+    </aside>
   </div>
 </section>
 
