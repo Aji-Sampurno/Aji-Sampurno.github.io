@@ -12,7 +12,7 @@ export interface ProjectItem {
   };
   category: ProjectCategory;
   categoryLabel: LocalizedText;
-  year: string;
+  platform: string;
   role: LocalizedText;
   tags: string[];
   highlights: {
@@ -51,7 +51,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'karya',
     categoryLabel: { id: 'Karya', en: 'Personal Work' },
-    year: 'Web',
+    platform: 'Web',
     role: { id: 'Creator & Developer', en: 'Creator & Developer' },
     tags: ['Digital Invitation', 'Web App', 'kenara.web.id'],
     highlights: {
@@ -89,7 +89,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'karya',
     categoryLabel: { id: 'Karya', en: 'Personal Work' },
-    year: 'Android',
+    platform: 'Android',
     role: { id: 'Indie Android Developer', en: 'Indie Android Developer' },
     tags: ['Android', 'KiminaraTech', 'Google Play'],
     highlights: {
@@ -129,7 +129,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'pekerjaan',
     categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
-    year: 'Web',
+    platform: 'Web',
     role: { id: 'Web Developer', en: 'Web Developer' },
     tags: ['Real Estate', 'Web Platform', 'Responsive'],
     highlights: {
@@ -169,7 +169,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'pekerjaan',
     categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
-    year: 'Web',
+    platform: 'Web',
     role: { id: 'Web Developer', en: 'Web Developer' },
     tags: ['E-Commerce', 'Fashion & Heritage', 'Catalog'],
     highlights: {
@@ -207,7 +207,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'pekerjaan',
     categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
-    year: 'Web',
+    platform: 'Web',
     role: { id: 'Web Developer', en: 'Web Developer' },
     tags: ['Fashion', 'Lifestyle', 'Brand Website'],
     highlights: {
@@ -245,7 +245,7 @@ export const projects: ProjectItem[] = [
     },
     category: 'pekerjaan',
     categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
-    year: 'Web',
+    platform: 'Web',
     role: { id: 'Web Developer', en: 'Web Developer' },
     tags: ['Textile', 'Catalog', 'Subdomain'],
     highlights: {

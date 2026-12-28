@@ -27,7 +27,7 @@ export const ui = {
     },
     projectDetail: {
       backToWork: 'Kembali ke Hasil Kerja',
-      year: 'Tahun',
+      platform: 'Platform',
       role: 'Peran',
       category: 'Kategori',
       overview: 'Ringkasan Proyek',
@@ -83,7 +83,7 @@ export const ui = {
     },
     projectDetail: {
       backToWork: 'Back to Selected Work',
-      year: 'Year',
+      platform: 'Platform',
       role: 'Role',
       category: 'Category',
       overview: 'Project Overview',

@@ -24,8 +24,8 @@ const homeWorkUrl = `${getHomePath(lang)}#work`;
 
       <div class="detail-meta-grid">
         <div>
-          <div class="detail-meta-label">{t.projectDetail.year}</div>
-          <div class="detail-meta-value">{project.year}</div>
+          <div class="detail-meta-label">{t.projectDetail.platform}</div>
+          <div class="detail-meta-value">{project.platform}</div>
         </div>
         <div>
           <div class="detail-meta-label">{t.projectDetail.role}</div>
@@ -47,7 +47,7 @@ const homeWorkUrl = `${getHomePath(lang)}#work`;
           style={`background: linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]}); padding: 32px;`}
         >
           <span class="project-thumb-badge">{project.title[lang]}</span>
-          <span class="project-thumb-badge">{project.year}</span>
+          <span class="project-thumb-badge">{project.platform}</span>
         </div>
       )}
     </div>
