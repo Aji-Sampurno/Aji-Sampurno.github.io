@@ -41,40 +41,17 @@ const t = getTranslations(lang);
       </div>
     </div>
 
-    <aside class="profile-card" aria-label={profile.name}>
-      <div class="profile-card-glow" aria-hidden="true"></div>
-      <div class="profile-card-header">
-        <img
-          src={profile.avatar}
-          alt={profile.name}
-          class="profile-avatar"
-          width="88"
-          height="88"
-          loading="eager"
-        />
-        <div>
-          <div class="profile-card-name">{profile.name}</div>
-          <div class="profile-card-handle">{profile.handle}</div>
-          <div class="profile-card-location">📍 {profile.location[lang]}</div>
-        </div>
-      </div>
-
-      <div class="profile-stats">
-        {profile.quickStats.map((stat) => (
-          <div class="profile-stat">
-            <div class="profile-stat-value">{stat.value}</div>
-            <div class="profile-stat-label">{stat.label[lang]}</div>
-          </div>
-        ))}
-      </div>
-
-      <div class="profile-card-tags">
-        <span class="tag">Web Development</span>
-        <span class="tag">Android</span>
-        <span class="tag">E-Commerce</span>
-        <span class="tag">UI Design</span>
-      </div>
-    </aside>
+    <div class="hero-portrait-wrap">
+      <div class="hero-portrait-glow" aria-hidden="true"></div>
+      <img
+        src={profile.avatar}
+        alt={profile.name}
+        class="hero-portrait"
+        width="320"
+        height="320"
+        loading="eager"
+      />
+    </div>
   </div>
 </section>
 
