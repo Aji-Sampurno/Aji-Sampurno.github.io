@@ -18,7 +18,7 @@ export interface SocialLink {
 export interface ProfileData {
   name: string;
   brand: string;
-  email: string;
+  email?: string;
   location: LocalizedText;
   availability: {
     active: boolean;
@@ -38,14 +38,9 @@ export interface ProfileData {
   socials: SocialLink[];
 }
 
-/**
- * Ubah data di bawah ini untuk menyesuaikan informasi pribadi Anda.
- * Edit the data below to customize your personal information.
- */
 export const profile: ProfileData = {
-  name: 'Nama Anda',
-  brand: 'namaanda.',
-  email: 'halo@example.com',
+  name: 'Aji Sampurno',
+  brand: 'aji.',
   location: {
     id: 'Indonesia',
     en: 'Indonesia',
@@ -53,71 +48,83 @@ export const profile: ProfileData = {
   availability: {
     active: true,
     label: {
-      id: 'Tersedia untuk proyek baru',
-      en: 'Available for new projects',
+      id: 'Terbuka untuk kolaborasi & proyek baru',
+      en: 'Open to collaborations & new projects',
     },
   },
   headline: {
-    id: 'Merancang & membangun produk digital yang cepat, rapi, dan bermakna.',
-    en: 'Designing & building digital products that are fast, clean, and meaningful.',
+    id: 'Aji Sampurno — Membangun produk web & aplikasi mobile yang rapi, cepat, dan bermanfaat.',
+    en: 'Aji Sampurno — Building web products & mobile apps that are clean, fast, and purposeful.',
   },
   bio: {
-    id: 'Saya seorang kreator dan pengembang web yang berfokus pada antarmuka minimalis, performa tinggi, serta pengalaman pengguna yang jelas dan mudah digunakan.',
-    en: 'I am a web creator and developer focused on minimalist interfaces, high performance, and clear, thoughtful user experiences.',
+    id: 'Pengembang web dan aplikasi Android yang berfokus pada pengembangan platform bisnis, e-commerce, serta karya digital independen.',
+    en: 'Web and Android application developer focused on building business platforms, e-commerce sites, and independent digital products.',
   },
   aboutParagraphs: {
     id: [
-      'Saya menikmati proses mengubah ide kompleks menjadi antarmuka dan sistem yang sederhana serta mudah dirawat. Dari perancangan arsitektur hingga detail tipografi, setiap keputusan dibuat dengan tujuan yang jelas.',
-      'Di luar pekerjaan utama, saya aktif bereksperimen dengan teknologi web modern, berkontribusi pada proyek sumber terbuka, serta mendokumentasikan hasil eksplorasi saya.',
+      'Saya mengembangkan berbagai situs web bisnis, platform properti, e-commerce fashion & tekstil, hingga aplikasi Android yang dipublikasikan di Google Play Store.',
+      'Fokus utama saya adalah menghadirkan antarmuka yang bersih, performa yang ringan, serta arsitektur yang mudah dikembangkan mengikuti kebutuhan bisnis dan pengguna.',
     ],
     en: [
-      'I enjoy turning complex ideas into simple, maintainable interfaces and systems. From architecture decisions down to typography details, every choice is made with clear intent.',
-      'Outside of my main work, I actively experiment with modern web technologies, contribute to open-source projects, and document my explorations.',
+      'I build business websites, property platforms, fashion & textile e-commerce storefronts, as well as Android applications published on the Google Play Store.',
+      'My main focus is delivering clean interfaces, lightweight performance, and maintainable architectures tailored to real business and user needs.',
     ],
   },
   skillGroups: [
     {
       title: { id: 'Pengembangan Web', en: 'Web Development' },
-      items: ['TypeScript', 'Astro', 'React', 'HTML & CSS Modern', 'Node.js'],
+      items: ['Web Application', 'E-Commerce', 'Responsive UI', 'Astro / Modern Web', 'SEO & Performa'],
     },
     {
-      title: { id: 'Desain & UI', en: 'Design & UI' },
-      items: ['UI/UX Design', 'Design Systems', 'Prototyping', 'Aksesibilitas (a11y)'],
+      title: { id: 'Pengembangan Mobile', en: 'Mobile Development' },
+      items: ['Android Apps', 'Google Play Publishing', 'UI/UX Mobile'],
     },
     {
-      title: { id: 'Alur Kerja & Alat', en: 'Workflow & Tools' },
-      items: ['Git & GitHub', 'GitHub Actions', 'Figma', 'Optimasi Performa'],
+      title: { id: 'Alur Kerja & Deployment', en: 'Workflow & Deployment' },
+      items: ['Git & GitHub', 'GitHub Pages', 'CI/CD', 'Multi-subdomain Architecture'],
     },
   ],
   experience: [
     {
-      period: '2024 — Sekarang',
+      period: 'Karya Independen',
       role: {
-        id: 'Frontend Engineer & Product Designer',
-        en: 'Frontend Engineer & Product Designer',
+        id: 'Creator & Mobile/Web Developer',
+        en: 'Creator & Mobile/Web Developer',
       },
-      organization: 'Studio Independen',
+      organization: 'Kenara & Google Play Store',
       summary: {
-        id: 'Merancang dan mengembangkan aplikasi web serta sistem desain untuk berbagai klien rintisan dan organisasi.',
-        en: 'Designing and developing web applications and design systems for startups and organizations.',
+        id: 'Mengembangkan proyek web independen (kenara.web.id) serta merilis berbagai aplikasi Android melalui akun developer di Google Play Store.',
+        en: 'Developing independent web projects (kenara.web.id) and publishing Android applications on the Google Play Store.',
       },
     },
     {
-      period: '2022 — 2024',
+      period: 'Pekerjaan Web',
       role: {
         id: 'Web Developer',
         en: 'Web Developer',
       },
-      organization: 'Perusahaan Teknologi',
+      organization: 'Java Batik Gallery Ecosystem',
       summary: {
-        id: 'Membangun antarmuka dashboard analitik, meningkatkan kecepatan muat halaman hingga 45%, dan merapikan komponen UI.',
-        en: 'Built analytics dashboard interfaces, improved page load performance by 45%, and standardized UI components.',
+        id: 'Mengembangkan dan mengelola beberapa situs dalam ekosistem Java Batik Gallery, termasuk katalog utama, brand fashion Angela Tan, dan divisi tekstil.',
+        en: 'Developed and maintained multiple sites across the Java Batik Gallery ecosystem, including the flagship store, Angela Tan fashion line, and textile portal.',
+      },
+    },
+    {
+      period: 'Pekerjaan Web',
+      role: {
+        id: 'Web Developer',
+        en: 'Web Developer',
+      },
+      organization: 'GooProper',
+      summary: {
+        id: 'Berkontribusi dalam pengembangan platform digital agensi properti GooProper untuk layanan jual, beli, dan sewa properti secara modern.',
+        en: 'Contributed to building the GooProper digital real estate platform for modern property buying, selling, and rentals.',
       },
     },
   ],
   socials: [
-    { label: 'GitHub', href: 'https://github.com/username' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/username' },
-    { label: 'X / Twitter', href: 'https://x.com/username' },
+    { label: 'GitHub', href: 'https://github.com/Aji-Sampurno' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aji-sampurno-892632385' },
+    { label: 'Google Play', href: 'https://play.google.com/store/apps/dev?id=8269117967193992781' },
   ],
 };

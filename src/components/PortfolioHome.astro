@@ -166,28 +166,45 @@ const t = getTranslations(lang);
       </div>
 
       <div class="contact-actions">
-        <a href={`mailto:${profile.email}`} class="btn btn-primary">
-          {t.contact.sendEmail}
-        </a>
-        <button
-          type="button"
-          class="btn btn-secondary"
-          id="copy-email-btn"
-          data-email={profile.email}
-          data-label-default={t.contact.copyEmail}
-          data-label-copied={t.contact.copied}
-        >
-          {t.contact.copyEmail} ({profile.email})
-        </button>
+        {profile.email ? (
+          <>
+            <a href={`mailto:${profile.email}`} class="btn btn-primary">
+              {t.contact.sendEmail}
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="copy-email-btn"
+              data-email={profile.email}
+              data-label-default={t.contact.copyEmail}
+              data-label-copied={t.contact.copied}
+            >
+              {t.contact.copyEmail} ({profile.email})
+            </button>
+          </>
+        ) : (
+          profile.socials.map((social, idx) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={idx === 0 ? 'btn btn-primary' : 'btn btn-secondary'}
+            >
+              {social.label} ↗
+            </a>
+          ))
+        )}
       </div>
 
-      <div class="social-links">
-        {profile.socials.map((social) => (
-          <a href={social.href} target="_blank" rel="noopener noreferrer">
-            {social.label} ↗
-          </a>
-        ))}
-      </div>
+      {profile.email && (
+        <div class="social-links">
+          {profile.socials.map((social) => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer">
+              {social.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </section>

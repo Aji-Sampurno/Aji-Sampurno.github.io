@@ -1,6 +1,6 @@
 import type { LocalizedText } from './profile';
 
-export type ProjectCategory = 'web' | 'design' | 'opensource';
+export type ProjectCategory = 'karya' | 'pekerjaan';
 
 export interface ProjectItem {
   slug: string;
@@ -28,177 +28,236 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
-/**
- * Daftar hasil kerja / portofolio Anda.
- * Tambahkan atau ubah item di array ini untuk menampilkan proyek Anda.
- */
 export const projects: ProjectItem[] = [
   {
-    slug: 'kiminara-dashboard',
+    slug: 'kenara',
     title: {
-      id: 'Dashboard Analitik Real-Time',
-      en: 'Real-Time Analytics Dashboard',
+      id: 'Kenara',
+      en: 'Kenara',
     },
     summary: {
-      id: 'Antarmuka pemantauan metrik operasional yang ringan dengan visualisasi data interaktif dan mode gelap.',
-      en: 'Lightweight operational metrics dashboard featuring interactive data visualizations and dark mode.',
+      id: 'Karya web independen yang dikembangkan dan dipublikasikan di kenara.web.id.',
+      en: 'Independent web project designed, built, and published at kenara.web.id.',
     },
     description: {
       id: [
-        'Proyek ini dirancang untuk membantu tim produk memantau metrik harian tanpa tampilan yang rumit. Fokus utama adalah kejelasan hierarki informasi, waktu muat cepat, dan kenyamanan penggunaan di desktop maupun perangkat bergerak.',
-        'Arsitektur komponen dibuat modular agar mudah dikembangkan untuk metrik baru di masa mendatang.',
+        'Kenara merupakan salah satu karya digital independen saya yang dibangun dengan pendekatan antarmuka yang bersih, cepat, dan mudah diakses di berbagai perangkat.',
       ],
       en: [
-        'This project was designed to help product teams monitor daily metrics without visual clutter. The main focus was clear information hierarchy, fast load times, and responsive usability across desktop and mobile.',
-        'The component architecture was built modularly so new metrics and views can be added effortlessly.',
+        'Kenara is one of my independent digital works built with a clean, fast interface that works seamlessly across devices.',
       ],
     },
-    category: 'web',
-    categoryLabel: { id: 'Aplikasi Web', en: 'Web App' },
-    year: '2026',
-    role: { id: 'Lead Frontend & UI Designer', en: 'Lead Frontend & UI Designer' },
-    tags: ['TypeScript', 'Astro', 'CSS Grid', 'REST API'],
+    category: 'karya',
+    categoryLabel: { id: 'Karya', en: 'Personal Work' },
+    year: 'Karya',
+    role: { id: 'Creator & Developer', en: 'Creator & Developer' },
+    tags: ['Web', 'Independent Project', 'kenara.web.id'],
     highlights: {
       id: [
-        'Skor Lighthouse 99/100 pada performa dan aksesibilitas.',
-        'Sistem komponen reusable dengan dukungan tema terang dan gelap.',
-        'Filter data instan dengan latensi render di bawah 50ms.',
+        'Dirancang dan dibangun secara mandiri dari konsep hingga publikasi.',
+        'Fokus pada kecepatan akses dan pengalaman pengguna yang sederhana.',
       ],
       en: [
-        'Achieved 99/100 Lighthouse scores across performance and accessibility.',
-        'Reusable component system with full light and dark theme support.',
-        'Instant client-side filtering with sub-50ms render latency.',
+        'Designed and built independently from concept to production launch.',
+        'Focused on fast loading speed and a clean user experience.',
       ],
     },
     accent: ['#2563eb', '#06b6d4'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/username/analytics-dashboard',
+    liveUrl: 'https://kenara.web.id',
     featured: true,
   },
   {
-    slug: 'minimal-design-system',
+    slug: 'google-play-apps',
     title: {
-      id: 'Sistem Desain Minimalis',
-      en: 'Minimalist Design System',
+      id: 'Aplikasi Android (Google Play)',
+      en: 'Android Apps (Google Play)',
     },
     summary: {
-      id: 'Pustaka token warna, tipografi, dan komponen UI lintas proyek untuk menjaga konsistensi visual.',
-      en: 'A cross-project library of color tokens, typography scales, and UI components for visual consistency.',
+      id: 'Kumpulan aplikasi Android karya pribadi yang dipublikasikan secara resmi di Google Play Store.',
+      en: 'Collection of independent Android applications officially published on the Google Play Store.',
     },
     description: {
       id: [
-        'Dibangun untuk menyatukan bahasa desain di beberapa produk internal. Sistem ini mencakup panduan kontras warna WCAG AA, skala spasi yang konsisten, serta dokumentasi interaktif.',
-        'Mempercepat proses implementasi antarmuka dari desain ke kode secara signifikan.',
+        'Melalui halaman developer di Google Play Store, saya merilis dan memelihara aplikasi-aplikasi Android yang dirancang untuk membantu kebutuhan pengguna sehari-hari secara praktis.',
       ],
       en: [
-        'Created to unify the design language across multiple internal products. It includes WCAG AA color contrast guidelines, consistent spacing scales, and interactive documentation.',
-        'Significantly reduced handoff friction from design mockups to production code.',
+        'Through my Google Play Store developer profile, I publish and maintain Android applications crafted to solve practical everyday user needs.',
       ],
     },
-    category: 'design',
-    categoryLabel: { id: 'Desain UI', en: 'UI Design' },
-    year: '2025',
-    role: { id: 'Product Designer', en: 'Product Designer' },
-    tags: ['Figma', 'Design Tokens', 'Accessibility', 'Documentation'],
+    category: 'karya',
+    categoryLabel: { id: 'Karya', en: 'Personal Work' },
+    year: 'Android',
+    role: { id: 'Android Developer', en: 'Android Developer' },
+    tags: ['Android', 'Mobile App', 'Google Play'],
     highlights: {
       id: [
-        'Lebih dari 40 komponen siap pakai dengan variasi state lengkap.',
-        'Token CSS otomatis yang sinkron antara Figma dan kode produksi.',
-        'Memangkas waktu pembuatan halaman baru hingga 40%.',
+        'Tersedia langsung untuk diunduh melalui Google Play Store.',
+        'Pembaruan berkelanjutan mengikuti standar terbaru platform Android.',
       ],
       en: [
-        'Over 40 ready-to-use components with complete interactive states.',
-        'Automated CSS tokens synchronized between Figma and production code.',
-        'Cut new page implementation time by 40%.',
+        'Available directly for download on the Google Play Store.',
+        'Continuously maintained following modern Android platform standards.',
+      ],
+    },
+    accent: ['#059669', '#10b981'],
+    liveUrl: 'https://play.google.com/store/apps/dev?id=8269117967193992781',
+    featured: true,
+  },
+  {
+    slug: 'gooproper',
+    title: {
+      id: 'GooProper',
+      en: 'GooProper',
+    },
+    summary: {
+      id: 'Platform digital agensi properti modern di Indonesia untuk layanan jual, beli, dan sewa properti.',
+      en: 'Modern Indonesian digital real estate agency platform for buying, selling, and renting properties.',
+    },
+    description: {
+      id: [
+        'GooProper adalah platform properti berbasis teknologi yang menghubungkan pencari properti dengan beragam pilihan rumah, apartemen, tanah, ruko, hingga villa bersama jaringan agen profesional.',
+        'Dirancang agar pencarian properti terasa cepat, informatif, dan responsif baik di desktop maupun perangkat mobile.',
+      ],
+      en: [
+        'GooProper is a technology-driven real estate platform connecting property seekers with houses, apartments, land, commercial spaces, and villas alongside professional agents.',
+        'Built to make property discovery fast, clear, and responsive across both desktop and mobile devices.',
+      ],
+    },
+    category: 'pekerjaan',
+    categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
+    year: 'Web',
+    role: { id: 'Web Developer', en: 'Web Developer' },
+    tags: ['Real Estate', 'Web Platform', 'Responsive'],
+    highlights: {
+      id: [
+        'Katalog listing properti terstruktur (jual, beli, dan sewa).',
+        'Integrasi informasi agen dan pencarian properti yang mudah digunakan.',
+      ],
+      en: [
+        'Structured property listing catalog for buying, selling, and renting.',
+        'User-friendly property search and professional agent integration.',
+      ],
+    },
+    accent: ['#0284c7', '#38bdf8'],
+    liveUrl: 'https://gooproper.com',
+    featured: true,
+  },
+  {
+    slug: 'java-batik-gallery',
+    title: {
+      id: 'Java Batik Gallery',
+      en: 'Java Batik Gallery',
+    },
+    summary: {
+      id: 'Situs utama galeri batik Indonesia yang memadukan warisan batik Jawa dengan desain gaya hidup modern.',
+      en: 'Flagship Indonesian batik gallery platform blending Javanese heritage with modern lifestyle design.',
+    },
+    description: {
+      id: [
+        'Java Batik Gallery menampilkan koleksi batik kurasi premium yang mengangkat warisan budaya batik Jawa dalam sentuhan kontemporer dan minimalis.',
+        'Website dirancang untuk menonjolkan detail visual motif kain serta memberikan pengalaman belanja dan eksplorasi koleksi yang elegan.',
+      ],
+      en: [
+        'Java Batik Gallery showcases curated premium Indonesian batik collections that bridge traditional Javanese heritage with contemporary minimalist aesthetics.',
+        'Designed to highlight intricate fabric craftsmanship while delivering an elegant browsing and shopping experience.',
+      ],
+    },
+    category: 'pekerjaan',
+    categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
+    year: 'Web',
+    role: { id: 'Web Developer', en: 'Web Developer' },
+    tags: ['E-Commerce', 'Fashion & Heritage', 'Catalog'],
+    highlights: {
+      id: [
+        'Tampilan editorial yang menonjolkan detail produk dan motif batik.',
+        'Navigasi koleksi yang rapi untuk pelanggan ritel maupun butik.',
+      ],
+      en: [
+        'Editorial presentation highlighting product details and batik motifs.',
+        'Clean collection navigation tailored for retail and boutique customers.',
+      ],
+    },
+    accent: ['#92400e', '#d97706'],
+    liveUrl: 'https://javabatikgallery.com/',
+    featured: true,
+  },
+  {
+    slug: 'angela-tan',
+    title: {
+      id: 'Angela Tan — Java Batik Gallery',
+      en: 'Angela Tan — Java Batik Gallery',
+    },
+    summary: {
+      id: 'Situs fashion & lifestyle kurasi modern di bawah naungan ekosistem Java Batik Gallery.',
+      en: 'Curated modern fashion and lifestyle web storefront within the Java Batik Gallery ecosystem.',
+    },
+    description: {
+      id: [
+        'Subdomain khusus untuk lini fashion dan gaya hidup Angela Tan yang menghadirkan karakter visual lebih ekspresif dan kontemporer, terhubung erat dengan ekosistem Java Batik Gallery.',
+      ],
+      en: [
+        'Dedicated web presence for the Angela Tan fashion and lifestyle line, bringing a fresh contemporary identity within the Java Batik Gallery ecosystem.',
+      ],
+    },
+    category: 'pekerjaan',
+    categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
+    year: 'Web',
+    role: { id: 'Web Developer', en: 'Web Developer' },
+    tags: ['Fashion', 'Lifestyle', 'Brand Website'],
+    highlights: {
+      id: [
+        'Identitas visual khas yang selaras dengan koleksi fashion modern.',
+        'Pengalaman menjelajah koleksi yang optimal di perangkat seluler.',
+      ],
+      en: [
+        'Distinctive visual identity tailored to modern fashion collections.',
+        'Mobile-first browsing experience for curated lifestyle essentials.',
       ],
     },
     accent: ['#7c3aed', '#ec4899'],
-    liveUrl: 'https://example.com',
+    liveUrl: 'https://angelatan.javabatikgallery.com/',
     featured: true,
   },
   {
-    slug: 'static-notes-cli',
+    slug: 'java-batik-textile',
     title: {
-      id: 'Static Notes CLI',
-      en: 'Static Notes CLI',
+      id: 'Java Batik Textile',
+      en: 'Java Batik Textile',
     },
     summary: {
-      id: 'Alat baris perintah sumber terbuka untuk mengubah catatan Markdown menjadi situs dokumentasi statis.',
-      en: 'Open-source command-line tool that converts Markdown notes into a fast static documentation site.',
+      id: 'Portal khusus koleksi tekstil, kain, dan material pilihan dari Java Batik Gallery.',
+      en: 'Dedicated portal for textiles, fabrics, and curated materials by Java Batik Gallery.',
     },
     description: {
       id: [
-        'Static Notes CLI membantu penulis dan pengembang memublikasikan catatan Markdown ke GitHub Pages hanya dengan satu perintah. Tanpa konfigurasi berbelit, langsung mendukung pencarian lokal dan penyorotan sintaks.',
+        'Situs khusus divisi tekstil dari Java Batik Gallery yang berfokus menampilkan variasi bahan, kain, serta koleksi material untuk kebutuhan fesyen maupun bisnis.',
       ],
       en: [
-        'Static Notes CLI helps writers and developers publish Markdown notes to GitHub Pages in a single command. Zero complex configuration, with built-in local search and syntax highlighting.',
+        'Specialized textile division portal for Java Batik Gallery, focused on presenting fabrics, raw textiles, and material selections for fashion and business needs.',
       ],
     },
-    category: 'opensource',
-    categoryLabel: { id: 'Open Source', en: 'Open Source' },
-    year: '2025',
-    role: { id: 'Creator & Maintainer', en: 'Creator & Maintainer' },
-    tags: ['Node.js', 'TypeScript', 'Markdown', 'GitHub Actions'],
-    highlights: {
-      id: [
-        'Ukuran bundel hasil build sangat kecil tanpa ketergantungan berat.',
-        'Dilengkapi template workflow GitHub Actions siap pakai.',
-        'Mendukung pencarian teks penuh di sisi klien secara otomatis.',
-      ],
-      en: [
-        'Tiny static build output with minimal runtime footprint.',
-        'Ships with a ready-to-use GitHub Actions deployment template.',
-        'Automatic client-side full-text search index generation.',
-      ],
-    },
-    accent: ['#059669', '#14b8a6'],
-    repoUrl: 'https://github.com/username/static-notes-cli',
-    featured: true,
-  },
-  {
-    slug: 'studio-landing-page',
-    title: {
-      id: 'Situs Web Studio Kreatif',
-      en: 'Creative Studio Website',
-    },
-    summary: {
-      id: 'Website profil studio kreatif dwibahasa dengan fokus pada tipografi editorial dan animasi halus.',
-      en: 'Bilingual creative studio website focused on editorial typography and subtle micro-interactions.',
-    },
-    description: {
-      id: [
-        'Situs web ini dirancang untuk menonjolkan karya visual klien dengan ruang kosong yang lapang dan navigasi yang intuitif. Dibangun secara statis agar dapat di-host dengan biaya nol dan kecepatan maksimal.',
-      ],
-      en: [
-        'Designed to let client visual work breathe with generous whitespace and intuitive navigation. Built statically for zero hosting overhead and instant page transitions.',
-      ],
-    },
-    category: 'web',
-    categoryLabel: { id: 'Aplikasi Web', en: 'Web App' },
-    year: '2024',
+    category: 'pekerjaan',
+    categoryLabel: { id: 'Pekerjaan', en: 'Client Work' },
+    year: 'Web',
     role: { id: 'Web Developer', en: 'Web Developer' },
-    tags: ['Astro', 'i18n', 'SEO', 'Responsive'],
+    tags: ['Textile', 'Catalog', 'Subdomain'],
     highlights: {
       id: [
-        'Dukungan penuh dwibahasa (Indonesia & Inggris) dengan SEO optimal.',
-        'Animasi CSS murni yang menghormati preferensi reduced-motion.',
-        'Waktu muat awal di bawah 0.5 detik pada jaringan seluler.',
+        'Katalog terfokus pada jenis kain dan material tekstil.',
+        'Terintegrasi secara konsisten dengan ekosistem domain Java Batik Gallery.',
       ],
       en: [
-        'Full bilingual (Indonesian & English) support with clean SEO metadata.',
-        'Pure CSS transitions respecting prefers-reduced-motion.',
-        'Sub-0.5s initial load time on mobile networks.',
+        'Focused catalog showcasing fabric varieties and textile materials.',
+        'Consistently integrated across the Java Batik Gallery domain ecosystem.',
       ],
     },
-    accent: ['#ea580c', '#f59e0b'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/username/studio-website',
+    accent: ['#0f766e', '#14b8a6'],
+    liveUrl: 'https://textile.javabatikgallery.com/',
     featured: true,
   },
 ];
 
 export const categories: { id: ProjectCategory; label: LocalizedText }[] = [
-  { id: 'web', label: { id: 'Aplikasi Web', en: 'Web App' } },
-  { id: 'design', label: { id: 'Desain UI', en: 'UI Design' } },
-  { id: 'opensource', label: { id: 'Open Source', en: 'Open Source' } },
+  { id: 'karya', label: { id: 'Karya', en: 'Personal Work' } },
+  { id: 'pekerjaan', label: { id: 'Pekerjaan', en: 'Client Work' } },
 ];
