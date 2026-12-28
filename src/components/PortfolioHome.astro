@@ -13,37 +13,39 @@ const t = getTranslations(lang);
 ---
 
 <section class="hero editorial-hero">
-  <div class="container editorial-grid">
-    <div class="editorial-portrait-col">
+  <div class="container hero-stack">
+    <div class="hero-top-row">
       <div class="editorial-portrait-frame">
         <img
           src={withBase(profile.avatar)}
           alt={profile.name}
           class="editorial-portrait-img"
-          width="420"
-          height="420"
+          width="260"
+          height="260"
           loading="eager"
         />
       </div>
+
+      <div class="hero-identity">
+        {profile.availability.active && (
+          <div class="editorial-meta-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{profile.availability.label[lang]}</span>
+          </div>
+        )}
+
+        <p class="editorial-kicker">
+          {profile.role[lang]} · {profile.location[lang]}
+        </p>
+
+        <h1 class="editorial-name">
+          <span class="editorial-greeting">{profile.greeting[lang]}</span>
+          {profile.name}
+        </h1>
+      </div>
     </div>
 
-    <div class="editorial-content">
-      {profile.availability.active && (
-        <div class="editorial-meta-row">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>{profile.availability.label[lang]}</span>
-        </div>
-      )}
-
-      <p class="editorial-kicker">
-        {profile.role[lang]} · {profile.location[lang]}
-      </p>
-
-      <h1 class="editorial-name">
-        <span class="editorial-greeting">{profile.greeting[lang]}</span>
-        {profile.name}
-      </h1>
-
+    <div class="hero-bottom-block">
       <p class="editorial-bio">{profile.bio[lang]}</p>
 
       <div class="hero-actions">
