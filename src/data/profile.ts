@@ -34,6 +34,10 @@ export interface ProfileData {
     value: string;
     label: LocalizedText;
   }[];
+  floatingLanguages: {
+    name: string;
+    color: string;
+  }[];
   aboutParagraphs: {
     id: string[];
     en: string[];
@@ -91,6 +95,13 @@ export const profile: ProfileData = {
       value: 'KiminaraTech',
       label: { id: 'Indie Dev', en: 'Indie Dev' },
     },
+  ],
+  floatingLanguages: [
+    { name: 'Kotlin', color: '#7f52ff' },
+    { name: 'TypeScript', color: '#3178c6' },
+    { name: 'JavaScript', color: '#f7df1e' },
+    { name: 'PHP', color: '#8993be' },
+    { name: 'HTML / CSS', color: '#38bdf8' },
   ],
   aboutParagraphs: {
     id: [

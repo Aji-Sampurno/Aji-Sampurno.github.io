@@ -57,29 +57,55 @@ const t = getTranslations(lang);
       </div>
 
       <div class="pro-hero-visual">
-        <div class="pro-portrait-stage">
-          <img
-            src={withBase(profile.avatar)}
-            alt={profile.name}
-            class="pro-portrait-img"
-            width="360"
-            height="360"
-            loading="eager"
-          />
-        </div>
-      </div>
-    </div>
+        <div class="pro-portrait-orbit">
+          <div class="pro-portrait-stage">
+            <svg class="portrait-border-svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="portraitBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0" />
+                  <stop offset="45%" stop-color="var(--accent)" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="1.5"
+                y="1.5"
+                width="317"
+                height="317"
+                rx="22"
+                stroke="var(--border)"
+                stroke-width="1"
+              />
+              <rect
+                class="portrait-border-beam"
+                x="1.5"
+                y="1.5"
+                width="317"
+                height="317"
+                rx="22"
+                stroke="url(#portraitBeam)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
 
-    <div class="pro-clients-strip">
-      <span class="pro-clients-label">
-        {lang === 'id' ? 'Karya & Klien' : 'Products & Clients'}
-      </span>
-      <div class="pro-clients-list">
-        <span>Kenara</span>
-        <span>KiminaraTech</span>
-        <span>GooProper</span>
-        <span>Java Batik Gallery</span>
-        <span>Angela Tan</span>
+            <img
+              src={withBase(profile.avatar)}
+              alt={profile.name}
+              class="pro-portrait-img"
+              width="360"
+              height="360"
+              loading="eager"
+            />
+          </div>
+
+          {profile.floatingLanguages.map((langItem, idx) => (
+            <span class={`floating-lang floating-lang-${idx + 1}`}>
+              <span class="floating-lang-dot" style={`background-color: ${langItem.color};`} aria-hidden="true"></span>
+              <span>{langItem.name}</span>
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   </div>
