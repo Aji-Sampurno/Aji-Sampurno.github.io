@@ -195,13 +195,10 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
     </div>
 
     <div class="projects-grid" id="projects-grid">
-      {projects.map((project, index) => {
+      {projects.map((project) => {
         const detailUrl = getProjectPath(lang, project.slug);
         return (
-          <article
-            class={`project-card${index % 2 === 1 ? ' project-card--reverse' : ''}`}
-            data-category={project.category}
-          >
+          <article class="project-card" data-category={project.category}>
             <a href={detailUrl} class="project-thumb" aria-label={project.title[lang]}>
               {project.image ? (
                 <img src={withBase(project.image)} alt={project.title[lang]} loading="lazy" />
@@ -365,13 +362,10 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
         filterButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
 
-        let visibleIndex = 0;
         cards.forEach((card) => {
           const category = card.getAttribute('data-category');
           if (filter === 'all' || category === filter) {
             card.classList.remove('hidden');
-            card.classList.toggle('project-card--reverse', visibleIndex % 2 === 1);
-            visibleIndex++;
           } else {
             card.classList.add('hidden');
           }
