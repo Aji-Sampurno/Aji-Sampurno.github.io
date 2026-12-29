@@ -413,17 +413,37 @@ button {
   overflow: visible;
 }
 
-.portrait-border-beam {
-  stroke-dasharray: 42 458;
-  stroke-dashoffset: 0;
-  animation: border-travel 7s linear infinite;
+.portrait-beam {
+  stroke-dasharray: 65 1200;
+  stroke-dashoffset: 65;
+  animation: beam-arch 7.5s linear infinite;
 }
 
-@keyframes border-travel {
-  from {
-    stroke-dashoffset: 0;
+.portrait-beam-l1 {
+  animation-duration: 7.2s;
+  animation-delay: 0s;
+}
+
+.portrait-beam-l2 {
+  animation-duration: 8.6s;
+  animation-delay: -4.1s;
+}
+
+.portrait-beam-r1 {
+  animation-duration: 7.8s;
+  animation-delay: -1.9s;
+}
+
+.portrait-beam-r2 {
+  animation-duration: 6.9s;
+  animation-delay: -5.4s;
+}
+
+@keyframes beam-arch {
+  0% {
+    stroke-dashoffset: 65;
   }
-  to {
+  100% {
     stroke-dashoffset: -1000;
   }
 }
