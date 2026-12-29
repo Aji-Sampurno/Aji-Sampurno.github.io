@@ -70,41 +70,85 @@ export const projects: ProjectItem[] = [
     featured: true,
   },
   {
-    slug: 'google-play-apps',
+    slug: 'keuanganku-budgeting',
     title: {
-      id: 'KiminaraTech — Aplikasi Android',
-      en: 'KiminaraTech — Android Apps',
+      id: 'Keuanganku — Budgeting',
+      en: 'Keuanganku — Budgeting',
     },
     summary: {
-      id: 'Halaman Indie Developer KiminaraTech ("Karya Bagi Manusia") yang memuat aplikasi Android di Google Play Store.',
-      en: 'KiminaraTech ("Karya Bagi Manusia") indie developer profile featuring Android apps on Google Play Store.',
+      id: 'Aplikasi Android pengelolaan keuangan pribadi untuk mencatat transaksi, dompet, hutang, laporan pengeluaran, serta aset & investasi.',
+      en: 'Personal finance and budgeting Android app for tracking transactions, wallets, debts, expense reports, and assets & investments.',
     },
     description: {
       id: [
-        'Melalui identitas Indie Developer KiminaraTech di Google Play Store, saya merilis dan memelihara aplikasi-aplikasi Android yang dirancang untuk memberi manfaat nyata bagi pengguna sehari-hari.',
+        'Keuanganku - Budgeting adalah aplikasi Android karya KiminaraTech untuk membantu pengguna mengatur keuangan pribadi secara menyeluruh dan terstruktur.',
+        'Dilengkapi dashboard kekayaan bersih, pengelolaan multi-dompet, pencatatan pemasukan & pengeluaran, analisis laporan bulanan, pencatatan hutang (sekali bayar maupun cicilan), serta portofolio aset dan investasi.',
       ],
       en: [
-        'Under the KiminaraTech indie developer profile on Google Play Store, I publish and maintain Android applications crafted to bring practical value to everyday users.',
+        'Keuanganku - Budgeting is an Android application built under KiminaraTech to help users manage their personal finances clearly and systematically.',
+        'Includes a net-worth dashboard, multi-wallet tracking, income & expense logging, monthly spending analytics, debt tracking (one-time or installments), and an asset & investment portfolio.',
       ],
     },
     category: 'karya',
     categoryLabel: { id: 'Karya', en: 'Personal Work' },
     platform: 'Android',
-    role: { id: 'Indie Android Developer', en: 'Indie Android Developer' },
-    tags: ['Android', 'KiminaraTech', 'Google Play'],
+    role: { id: 'Mobile Developer', en: 'Mobile Developer' },
+    tags: ['Android', 'Personal Finance', 'Google Play'],
     highlights: {
       id: [
-        'Tersedia langsung untuk diunduh melalui Google Play Store.',
-        'Pembaruan berkelanjutan mengikuti standar terbaru platform Android.',
+        'Dashboard kekayaan bersih, multi-dompet, dan indikator kebebasan finansial.',
+        'Laporan keuangan & analisis pengeluaran berdasarkan kategori.',
+        'Fitur catat hutang (sekali bayar & cicilan) serta pelacakan aset & investasi.',
       ],
       en: [
-        'Available directly for download on the Google Play Store.',
-        'Continuously maintained following modern Android platform standards.',
+        'Net worth dashboard, multi-wallet management, and financial runway overview.',
+        'Monthly financial reports with categorized expense analytics.',
+        'Built-in debt tracker (lump sum & installments) and asset/investment portfolio.',
       ],
     },
-    image: '/images/projects/google-play-apps.png',
-    accent: ['#059669', '#10b981'],
-    liveUrl: 'https://play.google.com/store/apps/dev?id=8269117967193992781',
+    image: '/images/projects/keuanganku.png',
+    accent: ['#1d4ed8', '#0d9488'],
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.kiminaratech.keuanganku.keuanganku',
+    featured: true,
+  },
+  {
+    slug: 'dzikir-tasbih-digital',
+    title: {
+      id: 'Dzikir — Tasbih Digital',
+      en: 'Dzikir — Digital Tasbih',
+    },
+    summary: {
+      id: 'Aplikasi tasbih digital Android yang ringan, bersih, dan bebas distraksi untuk menghitung dzikir harian dengan mudah.',
+      en: 'Lightweight, distraction-free digital tasbih Android app designed for effortless daily dhikr counting.',
+    },
+    description: {
+      id: [
+        'Dzikir adalah aplikasi tasbih digital minimalis untuk Android yang dirancang agar nyaman digunakan kapan saja tanpa antarmuka yang rumit.',
+        'Fokus pada kesederhanaan, respons sentuhan yang instan, dan tombol reset yang jelas untuk pengalaman berdzikir yang tenang.',
+      ],
+      en: [
+        'Dzikir is a minimalist digital tasbih app for Android crafted for effortless everyday use without visual clutter.',
+        'Focused on simplicity, instant tap responsiveness, and clear reset controls for a calm experience.',
+      ],
+    },
+    category: 'karya',
+    categoryLabel: { id: 'Karya', en: 'Personal Work' },
+    platform: 'Android',
+    role: { id: 'Mobile Developer', en: 'Mobile Developer' },
+    tags: ['Android', 'Utility', 'Google Play'],
+    highlights: {
+      id: [
+        'Antarmuka ultra-minimalis dan bebas distraksi.',
+        'Ringan, cepat dibuka, dan tersedia resmi di Google Play Store.',
+      ],
+      en: [
+        'Ultra-minimalist, distraction-free interface.',
+        'Lightweight, instant launch, and officially published on Google Play Store.',
+      ],
+    },
+    image: '/images/projects/tasbih.png',
+    accent: ['#16a34a', '#4ade80'],
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.kiminara.tasbih',
     featured: true,
   },
   {
