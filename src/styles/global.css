@@ -110,12 +110,7 @@ button {
 }
 
 .section {
-  padding: 88px 0;
-  border-top: 1px solid var(--border);
-}
-
-.section:first-of-type {
-  border-top: none;
+  padding: 80px 0;
 }
 
 .eyebrow {
@@ -543,8 +538,7 @@ button {
 
 /* Tech Stack Running Marquee Section */
 .tech-marquee-section {
-  border-top: 1px solid var(--border);
-  padding: 20px 0;
+  padding: 20px 0 8px;
   background-color: var(--bg);
 }
 
@@ -1039,8 +1033,7 @@ button {
 
 /* Footer */
 .site-footer {
-  padding: 36px 0;
-  border-top: 1px solid var(--border);
+  padding: 36px 0 48px;
   font-size: 0.88rem;
   color: var(--text-subtle);
 }
