@@ -295,6 +295,24 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
         ))}
       </div>
     </div>
+
+    {profile.education.length > 0 && (
+      <div class="experience-block">
+        <h3>{t.about.educationHeading}</h3>
+        <div class="experience-list">
+          {profile.education.map((edu) => (
+            <div class="experience-item">
+              <div class="experience-period">{edu.period}</div>
+              <div>
+                <h4 class="experience-role">{edu.degree[lang]}</h4>
+                <p class="experience-org">{edu.institution}</p>
+                {edu.summary && <p class="experience-summary">{edu.summary[lang]}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 

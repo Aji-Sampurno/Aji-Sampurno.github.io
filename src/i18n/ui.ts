@@ -42,6 +42,7 @@ export const ui = {
       heading: 'Latar Belakang & Keahlian',
       skillsHeading: 'Keahlian Utama',
       experienceHeading: 'Pengalaman',
+      educationHeading: 'Pendidikan',
     },
     contact: {
       eyebrow: 'Mari Berkolaborasi',
@@ -98,6 +99,7 @@ export const ui = {
       heading: 'Background & Capabilities',
       skillsHeading: 'Core Skills',
       experienceHeading: 'Experience',
+      educationHeading: 'Education',
     },
     contact: {
       eyebrow: 'Get in Touch',

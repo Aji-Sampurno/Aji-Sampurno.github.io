@@ -10,6 +10,13 @@ export interface ExperienceItem {
   summary: LocalizedText;
 }
 
+export interface EducationItem {
+  period: string;
+  degree: LocalizedText;
+  institution: string;
+  summary?: LocalizedText;
+}
+
 export interface SocialLink {
   label: string;
   href: string;
@@ -47,6 +54,7 @@ export interface ProfileData {
     items: string[];
   }[];
   experience: ExperienceItem[];
+  education: EducationItem[];
   socials: SocialLink[];
 }
 
@@ -170,6 +178,7 @@ export const profile: ProfileData = {
       },
     },
   ],
+  education: [],
   socials: [
     { label: 'GitHub', href: 'https://github.com/Aji-Sampurno' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aji-sampurno-892632385' },
