@@ -98,8 +98,9 @@ const t = getTranslations(lang);
           {profile.floatingLanguages.map((langItem, idx) => (
             <span
               class={`floating-lang floating-lang-${idx + 1}`}
-              title={langItem.name}
+              data-label={langItem.name}
               aria-label={langItem.name}
+              tabindex="0"
               style={`--lang-color: ${langItem.color};`}
             >
               {langItem.name === 'Flutter' && (
