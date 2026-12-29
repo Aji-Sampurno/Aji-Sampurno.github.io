@@ -1078,34 +1078,58 @@ button {
   }
 
   .pro-hero {
-    padding: 28px 0 0;
+    padding: 16px 0 0;
   }
 
   .pro-hero-layout {
-    gap: 20px;
-  }
-
-  .pro-hero-copy {
-    padding-top: 8px;
-    padding-bottom: 36px;
+    gap: 8px;
   }
 
   .pro-hero-visual {
-    order: 2;
+    order: -1;
     justify-content: center;
-    padding: 8px 12px 0;
+    padding: 4px 12px 0;
+  }
+
+  .pro-hero-copy {
+    order: 2;
+    text-align: center;
+    padding-top: 0;
+    padding-bottom: 28px;
+  }
+
+  .pro-title {
+    font-size: 2.35rem;
+    margin-bottom: 8px;
+  }
+
+  .pro-role {
+    font-size: 1.02rem;
+    margin-bottom: 16px;
+  }
+
+  .pro-bio {
+    margin: 0 auto 24px;
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .hero-actions,
+  .pro-socials {
+    justify-content: center;
   }
 
   .pro-portrait-orbit {
-    max-width: 320px;
+    max-width: 260px;
   }
 
   .portrait-soft-fade {
+    inset: -4px -8px -4px -8px;
     background: linear-gradient(
       to top,
       var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 82%, transparent) 14%,
-      transparent 38%
+      color-mix(in srgb, var(--bg) 88%, transparent) 18%,
+      transparent 44%
     );
   }
 
@@ -1121,18 +1145,18 @@ button {
   }
 
   .floating-lang-1 {
-    top: 28px;
-    left: 20px;
+    top: 20px;
+    left: 12px;
   }
 
   .floating-lang-2 {
-    top: 44px;
-    right: 16px;
+    top: 32px;
+    right: 10px;
   }
 
   .floating-lang-3 {
-    bottom: 96px;
-    right: 8px;
+    bottom: 72px;
+    right: 2px;
   }
 
   .experience-item {
