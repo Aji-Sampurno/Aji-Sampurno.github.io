@@ -400,6 +400,11 @@ button {
   mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
 
+[data-theme='light'] .pro-portrait-stage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
+}
+
 .portrait-border-svg {
   position: absolute;
   inset: 0;
