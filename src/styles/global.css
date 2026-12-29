@@ -414,34 +414,33 @@ button {
 }
 
 .portrait-beam {
-  stroke-dasharray: 65 1200;
-  stroke-dashoffset: 65;
-  animation: beam-arch 7.5s linear infinite;
+  stroke-dasharray: 26 1200;
+  stroke-dashoffset: 26;
+  animation: beam-arch 14s linear infinite;
 }
 
 .portrait-beam-l1 {
-  animation-duration: 7.2s;
   animation-delay: 0s;
 }
 
 .portrait-beam-l2 {
-  animation-duration: 8.6s;
-  animation-delay: -4.1s;
+  animation-delay: -7s;
 }
 
 .portrait-beam-r1 {
-  animation-duration: 7.8s;
-  animation-delay: -1.9s;
+  animation-delay: -3.5s;
 }
 
 .portrait-beam-r2 {
-  animation-duration: 6.9s;
-  animation-delay: -5.4s;
+  animation-delay: -10.5s;
 }
 
 @keyframes beam-arch {
   0% {
-    stroke-dashoffset: 65;
+    stroke-dashoffset: 26;
+  }
+  78% {
+    stroke-dashoffset: -1000;
   }
   100% {
     stroke-dashoffset: -1000;
