@@ -244,7 +244,7 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
                 </a>
                 {project.category !== 'pekerjaan' && project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="project-link-muted">
-                    {t.work.liveDemo} ↗
+                    {project.category === 'kreatif' ? t.work.visitLink : t.work.liveDemo} ↗
                   </a>
                 )}
                 {project.repoUrl && (
