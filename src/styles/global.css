@@ -396,6 +396,8 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
 
 .portrait-border-svg {
@@ -450,16 +452,6 @@ button {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-}
-
-.portrait-soft-fade {
-  position: absolute;
-  inset: -4px -8px -4px -24px;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 12%, transparent 34%),
-    linear-gradient(to right, var(--bg) 0%, color-mix(in srgb, var(--bg) 65%, transparent) 10%, transparent 26%);
 }
 
 .floating-lang {
@@ -1121,16 +1113,6 @@ button {
 
   .pro-portrait-orbit {
     max-width: 260px;
-  }
-
-  .portrait-soft-fade {
-    inset: -4px -8px -4px -8px;
-    background: linear-gradient(
-      to top,
-      var(--bg) 0%,
-      color-mix(in srgb, var(--bg) 88%, transparent) 18%,
-      transparent 44%
-    );
   }
 
   .floating-lang {
