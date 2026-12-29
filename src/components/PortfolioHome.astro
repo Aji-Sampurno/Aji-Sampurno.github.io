@@ -127,7 +127,15 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
             <img
               src={withBase(profile.avatar)}
               alt={profile.name}
-              class="pro-portrait-img"
+              class="pro-portrait-img pro-portrait-img--dark"
+              width="460"
+              height="460"
+              loading="eager"
+            />
+            <img
+              src={withBase(profile.avatarLight)}
+              alt={profile.name}
+              class="pro-portrait-img pro-portrait-img--light"
               width="460"
               height="460"
               loading="eager"

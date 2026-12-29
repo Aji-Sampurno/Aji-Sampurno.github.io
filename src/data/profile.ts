@@ -27,6 +27,7 @@ export interface ProfileData {
   handle: string;
   brand: string;
   avatar: string;
+  avatarLight: string;
   role: LocalizedText;
   email?: string;
   location: LocalizedText;
@@ -63,6 +64,7 @@ export const profile: ProfileData = {
   handle: '@Aji-Sampurno',
   brand: 'Aji Sampurno',
   avatar: '/images/avatar-cutout.png',
+  avatarLight: '/images/avatar-cutout-light.png',
   role: {
     id: 'Web & Android Developer',
     en: 'Web & Android Developer',

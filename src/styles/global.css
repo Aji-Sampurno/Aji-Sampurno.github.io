@@ -400,11 +400,6 @@ button {
   mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
 
-[data-theme='light'] .pro-portrait-stage {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 96%, transparent 100%);
-}
-
 .portrait-border-svg {
   position: absolute;
   inset: 0;
@@ -456,6 +451,18 @@ button {
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
+  display: block;
+}
+
+.pro-portrait-img--light {
+  display: none;
+}
+
+[data-theme='light'] .pro-portrait-img--dark {
+  display: none;
+}
+
+[data-theme='light'] .pro-portrait-img--light {
   display: block;
 }
 
