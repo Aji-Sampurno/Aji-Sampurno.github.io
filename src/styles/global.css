@@ -414,9 +414,9 @@ button {
 }
 
 .portrait-border-beam {
-  stroke-dasharray: 85 415;
+  stroke-dasharray: 42 458;
   stroke-dashoffset: 0;
-  animation: border-travel 6s linear infinite;
+  animation: border-travel 7s linear infinite;
 }
 
 @keyframes border-travel {
@@ -505,51 +505,87 @@ button {
 }
 
 .floating-lang-1 {
-  top: 26px;
+  top: 42px;
   left: 34px;
   animation-delay: 0s;
 }
 
 .floating-lang-2 {
-  top: 10px;
-  right: 52px;
-  animation-delay: -0.9s;
-}
-
-.floating-lang-3 {
-  top: 86px;
-  right: 6px;
+  top: 64px;
+  right: 26px;
   animation-delay: -1.8s;
 }
 
-.floating-lang-4 {
-  top: 112px;
-  left: 8px;
-  animation-delay: -2.6s;
-}
-
-.floating-lang-5 {
-  top: 174px;
-  right: -6px;
+.floating-lang-3 {
+  bottom: 132px;
+  right: 12px;
   animation-delay: -3.4s;
 }
 
-.floating-lang-6 {
-  bottom: 158px;
-  left: -4px;
-  animation-delay: -4.1s;
+/* Tech Stack Running Marquee Section */
+.tech-marquee-section {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  background-color: var(--bg);
 }
 
-.floating-lang-7 {
-  bottom: 112px;
-  right: 0;
-  animation-delay: -4.8s;
+.tech-marquee-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
-.floating-lang-8 {
-  bottom: 72px;
-  left: 16px;
-  animation-delay: -5.2s;
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 26s linear infinite;
+}
+
+.tech-marquee-wrap:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.tech-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tech-marquee-item:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.tech-marquee-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lang-color, var(--text));
+}
+
+@keyframes tech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes lang-float {
@@ -1051,43 +1087,18 @@ button {
   }
 
   .floating-lang-1 {
-    top: 16px;
+    top: 28px;
     left: 20px;
   }
 
   .floating-lang-2 {
-    top: 6px;
-    right: 34px;
+    top: 44px;
+    right: 16px;
   }
 
   .floating-lang-3 {
-    top: 62px;
-    right: 4px;
-  }
-
-  .floating-lang-4 {
-    top: 82px;
-    left: 4px;
-  }
-
-  .floating-lang-5 {
-    top: 126px;
-    right: -4px;
-  }
-
-  .floating-lang-6 {
-    bottom: 112px;
-    left: -4px;
-  }
-
-  .floating-lang-7 {
-    bottom: 78px;
-    right: 2px;
-  }
-
-  .floating-lang-8 {
-    bottom: 48px;
-    left: 12px;
+    bottom: 96px;
+    right: 8px;
   }
 
   .experience-item {
