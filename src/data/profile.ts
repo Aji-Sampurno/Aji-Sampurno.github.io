@@ -108,26 +108,28 @@ export const profile: ProfileData = {
   ],
   aboutParagraphs: {
     id: [
-      'Saya mengembangkan berbagai situs web bisnis, platform properti, e-commerce fashion & tekstil, hingga aplikasi Android yang dipublikasikan di Google Play Store.',
-      'Fokus utama saya adalah menghadirkan antarmuka yang bersih, performa yang ringan, serta arsitektur yang mudah dikembangkan mengikuti kebutuhan bisnis dan pengguna.',
+      'Saya seorang pengembang web dan aplikasi mobile yang berpengalaman membangun produk digital secara menyeluruh—mulai dari perancangan antarmuka, arsitektur sistem, pengembangan backend dan frontend, hingga proses rilis ke produksi maupun Google Play Store.',
+      'Di sisi pekerjaan profesional, saya terbiasa menangani platform bisnis yang menuntut keandalan dan tampilan modern, seperti portal agensi properti (GooProper) serta ekosistem e-commerce fashion dan tekstil multi-domain (Java Batik Gallery, Angela Tan, dan Java Tekstil).',
+      'Di luar pekerjaan klien, saya membangun berbagai karya independen di bawah KiminaraTech—seperti platform undangan digital Kenara dan aplikasi Android (Keuanganku & Dzikir)—dengan prinsip kode yang terstruktur, performa ringan, serta pengalaman pengguna yang sederhana namun bermakna.',
     ],
     en: [
-      'I build business websites, property platforms, fashion & textile e-commerce storefronts, as well as Android applications published on the Google Play Store.',
-      'My main focus is delivering clean interfaces, lightweight performance, and maintainable architectures tailored to real business and user needs.',
+      'I am a web and mobile developer experienced in delivering digital products end-to-end—from interface design and system architecture to frontend/backend engineering, production deployment, and Google Play Store publishing.',
+      'In my client work, I build business platforms that require both reliability and refined presentation, including a modern real estate platform (GooProper) and a multi-domain fashion & textile e-commerce ecosystem (Java Batik Gallery, Angela Tan, and Java Tekstil).',
+      'Outside of client engagements, I create independent products under KiminaraTech—including the Kenara digital invitation platform and Android applications (Keuanganku & Dzikir)—guided by clean code, lightweight performance, and thoughtful usability.',
     ],
   },
   skillGroups: [
     {
       title: { id: 'Pengembangan Web', en: 'Web Development' },
-      items: ['Astro', 'PHP', 'Laravel', 'Responsive UI', 'E-Commerce'],
+      items: ['Astro', 'PHP', 'Laravel', 'REST API', 'E-Commerce', 'Responsive UI', 'SEO & Performa'],
     },
     {
       title: { id: 'Mobile & Bahasa Pemrograman', en: 'Mobile & Languages' },
-      items: ['Flutter', 'Kotlin', 'Swift', 'C++', 'Python'],
+      items: ['Flutter', 'Kotlin', 'Swift', 'C++', 'Python', 'Android SDK', 'Mobile UI/UX'],
     },
     {
       title: { id: 'Alur Kerja & Deployment', en: 'Workflow & Deployment' },
-      items: ['Git & GitHub', 'GitHub Pages', 'Google Play Publishing', 'CI/CD'],
+      items: ['Git & GitHub', 'GitHub Actions (CI/CD)', 'GitHub Pages', 'Google Play Console', 'Multi-Subdomain'],
     },
   ],
   experience: [
