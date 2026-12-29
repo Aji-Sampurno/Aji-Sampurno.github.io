@@ -1,0 +1,843 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+import { getHomePath, withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  lang="id"
+  title="Input Portofolio"
+  description="Halaman input proyek dan karya baru untuk portofolio Aji Sampurno."
+  alternateUrl={withBase('/kelola/')}
+  noindex={true}
+>
+  <section class="section kelola-section">
+    <div class="container">
+      <a href={getHomePath('id')} class="detail-back">← Kembali ke Beranda</a>
+
+      <div class="kelola-header">
+        <span class="eyebrow">Panel Input Portofolio</span>
+        <h1 class="section-title">Tambah Karya / Pekerjaan Baru</h1>
+        <p class="section-subtitle">
+          Isi formulir di bawah ini untuk langsung memublikasikan proyek baru ke GitHub Pages atau menyalin kodenya ke
+          <code>src/data/projects.ts</code>.
+        </p>
+      </div>
+
+      <div class="kelola-grid">
+        <form id="portfolio-form" class="kelola-form" novalidate>
+          <!-- Basic Info -->
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Informasi Dasar</h2>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="title-id">Judul Proyek (ID) *</label>
+                <input id="title-id" type="text" required placeholder="Contoh: Aplikasi Kasir Pintar" />
+              </div>
+              <div class="field">
+                <label for="title-en">Judul Proyek (EN) <span class="field-opt">(opsional)</span></label>
+                <input id="title-en" type="text" placeholder="Kosongkan agar sama dengan ID" />
+              </div>
+            </div>
+
+            <div class="field-row field-row-3">
+              <div class="field">
+                <label for="slug">Slug URL *</label>
+                <input id="slug" type="text" required placeholder="aplikasi-kasir-pintar" />
+              </div>
+              <div class="field">
+                <label for="category">Kategori *</label>
+                <select id="category">
+                  <option value="karya">Karya (Personal Work)</option>
+                  <option value="pekerjaan">Pekerjaan (Client Work)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="platform">Platform *</label>
+                <input id="platform" type="text" required value="Web" placeholder="Web / Android / iOS" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="role-id">Peran (ID) *</label>
+                <input id="role-id" type="text" required value="Web Developer" placeholder="Web Developer / Mobile Developer" />
+              </div>
+              <div class="field">
+                <label for="role-en">Peran (EN) <span class="field-opt">(opsional)</span></label>
+                <input id="role-en" type="text" placeholder="Kosongkan agar sama dengan ID" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="live-url">Link Website / Play Store</label>
+                <input id="live-url" type="url" placeholder="https://contoh.com" />
+              </div>
+              <div class="field">
+                <label for="repo-url">Link GitHub <span class="field-opt">(opsional)</span></label>
+                <input id="repo-url" type="url" placeholder="https://github.com/Aji-Sampurno/..." />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tags">Tag / Teknologi (pisah dengan koma) *</label>
+              <input id="tags" type="text" required placeholder="Flutter, Android, Firebase" />
+            </div>
+          </div>
+
+          <!-- Descriptions -->
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Deskripsi & Pencapaian</h2>
+
+            <div class="field">
+              <label for="summary-id">Ringkasan Singkat (ID) *</label>
+              <textarea id="summary-id" rows="2" required placeholder="Ringkasan 1-2 kalimat yang tampil di kartu beranda."></textarea>
+            </div>
+            <div class="field">
+              <label for="summary-en">Ringkasan Singkat (EN) <span class="field-opt">(opsional)</span></label>
+              <textarea id="summary-en" rows="2" placeholder="Kosongkan jika ingin memakai teks ID sementara."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="desc-id">Deskripsi Lengkap (ID) — pisahkan paragraf dengan Enter</label>
+              <textarea id="desc-id" rows="3" placeholder="Penjelasan lengkap proyek untuk halaman detail."></textarea>
+            </div>
+            <div class="field">
+              <label for="desc-en">Deskripsi Lengkap (EN) <span class="field-opt">(opsional)</span></label>
+              <textarea id="desc-en" rows="3" placeholder="Full description for the English detail page."></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="highlights-id">Poin Fitur / Pencapaian (ID) — 1 baris per poin</label>
+                <textarea id="highlights-id" rows="3" placeholder="Desain responsif untuk mobile & desktop&#10;Integrasi pembayaran otomatis"></textarea>
+              </div>
+              <div class="field">
+                <label for="highlights-en">Poin Fitur / Pencapaian (EN) <span class="field-opt">(opsional)</span></label>
+                <textarea id="highlights-en" rows="3" placeholder="Responsive design for mobile & desktop&#10;Automated payment integration"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Gambar / Screenshot Proyek</h2>
+            <div class="field">
+              <label for="image-file">Upload Gambar (.png, .jpg, .webp)</label>
+              <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" class="file-input" />
+              <p class="field-hint">
+                Gambar akan otomatis diunggah ke <code>public/images/projects/&lt;slug&gt;.ext</code> saat dipublikasikan ke GitHub.
+              </p>
+            </div>
+          </div>
+
+          <!-- Publish to GitHub -->
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Publikasi Langsung ke GitHub</h2>
+            <div class="field-row">
+              <div class="field">
+                <label for="gh-token">GitHub Personal Access Token (PAT)</label>
+                <input id="gh-token" type="password" placeholder="github_pat_... atau ghp_..." autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="insert-pos">Posisi di Daftar</label>
+                <select id="insert-pos">
+                  <option value="top">Paling Atas (Terbaru)</option>
+                  <option value="bottom">Paling Bawah</option>
+                </select>
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input id="remember-token" type="checkbox" />
+              <span>Simpan token di browser ini saja (<code>localStorage</code>)</span>
+            </label>
+            <p class="field-hint">
+              Buat token di <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Fine-grained Tokens ↗</a> → pilih repo <code>Aji-Sampurno.github.io</code> → beri izin <strong>Contents: Read and write</strong>. Token hanya dipakai langsung dari browser Anda ke <code>api.github.com</code>.
+            </p>
+
+            <div class="kelola-actions">
+              <button type="submit" id="publish-btn" class="btn btn-primary">
+                Simpan &amp; Publikasikan ke GitHub
+              </button>
+              <button type="button" id="copy-code-btn" class="btn btn-secondary">
+                Salin Kode TypeScript
+              </button>
+            </div>
+
+            <div id="status-box" class="status-box hidden" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <!-- Right column: Live Preview & Existing Items -->
+        <aside class="kelola-sidebar">
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Pratinjau Kartu</h2>
+            <div class="preview-card">
+              <div class="preview-thumb" id="preview-thumb">
+                <span class="preview-thumb-empty" id="preview-empty">Pratinjau Gambar</span>
+                <img id="preview-img" class="hidden" alt="Preview" />
+              </div>
+              <div class="preview-body">
+                <div class="project-meta">
+                  <span id="preview-cat">Karya</span>
+                  <span id="preview-platform">Web</span>
+                </div>
+                <h3 class="project-title" id="preview-title">Judul Proyek Baru</h3>
+                <p class="project-summary" id="preview-summary">
+                  Ringkasan singkat proyek akan tampil di sini secara langsung saat Anda mengetik.
+                </p>
+                <div class="tag-list" id="preview-tags" style="margin-bottom: 0;">
+                  <span class="tag">Web</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Kode yang Dihasilkan</h2>
+            <pre class="code-preview"><code id="generated-code"></code></pre>
+          </div>
+
+          <div class="kelola-card">
+            <h2 class="kelola-card-title">Portofolio Terdaftar ({projects.length})</h2>
+            <ul class="existing-list">
+              {projects.map((p) => (
+                <li>
+                  <span>{p.title.id}</span>
+                  <span class="tag">{p.categoryLabel.id}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .kelola-section {
+    padding-top: 40px;
+  }
+
+  .kelola-header {
+    margin-bottom: 36px;
+  }
+
+  .kelola-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .kelola-form,
+  .kelola-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .kelola-card {
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--bg-elevated);
+  }
+
+  .kelola-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .field-row-3 {
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  .field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .field-opt {
+    font-weight: 400;
+    color: var(--text-subtle);
+  }
+
+  .field input[type='text'],
+  .field input[type='url'],
+  .field input[type='password'],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .file-input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--border-strong);
+    background-color: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+
+  .field-hint {
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+    margin: 4px 0 0;
+    line-height: 1.5;
+  }
+
+  .field-hint code,
+  .kelola-header code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background-color: var(--bg-subtle);
+  }
+
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 4px 0 8px;
+    cursor: pointer;
+  }
+
+  .kelola-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .status-box {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle);
+  }
+
+  .status-box.hidden {
+    display: none;
+  }
+
+  .status-box.success {
+    border-color: #10b981;
+    color: #10b981;
+  }
+
+  .status-box.error {
+    border-color: #ef4444;
+    color: #ef4444;
+  }
+
+  .preview-card {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    overflow: hidden;
+  }
+
+  .preview-thumb {
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .preview-thumb img.hidden,
+  .preview-thumb-empty.hidden {
+    display: none;
+  }
+
+  .preview-thumb-empty {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+  }
+
+  .preview-body {
+    padding: 18px;
+  }
+
+  .code-preview {
+    margin: 0;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    overflow-x: auto;
+    max-height: 280px;
+  }
+
+  .existing-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+
+  .existing-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .existing-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  @media (max-width: 900px) {
+    .kelola-grid,
+    .field-row,
+    .field-row-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const REPO_OWNER = 'Aji-Sampurno';
+    const REPO_NAME = 'Aji-Sampurno.github.io';
+    const TOKEN_KEY = 'portfolio_gh_pat';
+
+    const el = (id) => document.getElementById(id);
+    const form = el('portfolio-form');
+    const titleId = el('title-id');
+    const titleEn = el('title-en');
+    const slugInput = el('slug');
+    const category = el('category');
+    const platform = el('platform');
+    const roleId = el('role-id');
+    const roleEn = el('role-en');
+    const liveUrl = el('live-url');
+    const repoUrl = el('repo-url');
+    const tagsInput = el('tags');
+    const summaryId = el('summary-id');
+    const summaryEn = el('summary-en');
+    const descId = el('desc-id');
+    const descEn = el('desc-en');
+    const highlightsId = el('highlights-id');
+    const highlightsEn = el('highlights-en');
+    const imageFile = el('image-file');
+    const ghToken = el('gh-token');
+    const rememberToken = el('remember-token');
+    const insertPos = el('insert-pos');
+    const publishBtn = el('publish-btn');
+    const copyCodeBtn = el('copy-code-btn');
+    const statusBox = el('status-box');
+
+    const previewCat = el('preview-cat');
+    const previewPlatform = el('preview-platform');
+    const previewTitle = el('preview-title');
+    const previewSummary = el('preview-summary');
+    const previewTags = el('preview-tags');
+    const previewImg = el('preview-img');
+    const previewEmpty = el('preview-empty');
+    const generatedCode = el('generated-code');
+
+    let slugTouched = false;
+    let selectedFile = null;
+    let selectedFileBase64 = '';
+
+    // Restore saved token if any
+    const savedToken = localStorage.getItem(TOKEN_KEY);
+    if (savedToken) {
+      ghToken.value = savedToken;
+      rememberToken.checked = true;
+    }
+
+    function slugify(str) {
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, ' ');
+    }
+
+    function linesToArray(text) {
+      return String(text || '')
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function getFileExt(file) {
+      if (!file) return 'png';
+      const parts = file.name.split('.');
+      const ext = (parts.pop() || 'png').toLowerCase();
+      return ['png', 'jpg', 'jpeg', 'webp'].includes(ext) ? ext : 'png';
+    }
+
+    function buildProjectSnippet() {
+      const tId = titleId.value.trim() || 'Judul Proyek Baru';
+      const tEn = titleEn.value.trim() || tId;
+      const slug = slugInput.value.trim() || slugify(tId) || 'proyek-baru';
+      const cat = category.value;
+      const catId = cat === 'pekerjaan' ? 'Pekerjaan' : 'Karya';
+      const catEn = cat === 'pekerjaan' ? 'Client Work' : 'Personal Work';
+      const plat = platform.value.trim() || 'Web';
+      const rId = roleId.value.trim() || 'Web Developer';
+      const rEn = roleEn.value.trim() || rId;
+      const tags = (tagsInput.value || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const sId = summaryId.value.trim() || 'Ringkasan singkat proyek.';
+      const sEn = summaryEn.value.trim() || sId;
+      const dId = linesToArray(descId.value);
+      const dEn = linesToArray(descEn.value);
+      const hId = linesToArray(highlightsId.value);
+      const hEn = linesToArray(highlightsEn.value);
+
+      const finalDescId = dId.length ? dId : [sId];
+      const finalDescEn = dEn.length ? dEn : [sEn];
+      const finalHighId = hId.length ? hId : ['Dikembangkan dengan fokus pada performa dan kemudahan penggunaan.'];
+      const finalHighEn = hEn.length ? hEn : finalHighId;
+
+      const ext = getFileExt(selectedFile);
+      const imagePath = selectedFile ? `/images/projects/${slug}.${ext}` : '';
+      const live = liveUrl.value.trim();
+      const repo = repoUrl.value.trim();
+
+      const formatArr = (arr) => arr.map((x) => `        '${esc(x)}',`).join('\n');
+
+      const lines = [
+        '  {',
+        `    slug: '${esc(slug)}',`,
+        '    title: {',
+        `      id: '${esc(tId)}',`,
+        `      en: '${esc(tEn)}',`,
+        '    },',
+        '    summary: {',
+        `      id: '${esc(sId)}',`,
+        `      en: '${esc(sEn)}',`,
+        '    },',
+        '    description: {',
+        '      id: [',
+        formatArr(finalDescId),
+        '      ],',
+        '      en: [',
+        formatArr(finalDescEn),
+        '      ],',
+        '    },',
+        `    category: '${cat}',`,
+        `    categoryLabel: { id: '${catId}', en: '${catEn}' },`,
+        `    platform: '${esc(plat)}',`,
+        `    role: { id: '${esc(rId)}', en: '${esc(rEn)}' },`,
+        `    tags: [${(tags.length ? tags : [plat]).map((t) => `'${esc(t)}'`).join(', ')}],`,
+        '    highlights: {',
+        '      id: [',
+        formatArr(finalHighId),
+        '      ],',
+        '      en: [',
+        formatArr(finalHighEn),
+        '      ],',
+        '    },',
+      ];
+
+      if (imagePath) {
+        lines.push(`    image: '${esc(imagePath)}',`);
+      }
+      lines.push("    accent: ['#2563eb', '#06b6d4'],");
+      if (live) {
+        lines.push(`    liveUrl: '${esc(live)}',`);
+      }
+      if (repo) {
+        lines.push(`    repoUrl: '${esc(repo)}',`);
+      }
+      lines.push('    featured: true,');
+      lines.push('  },');
+
+      return { slug, imagePath, snippet: lines.join('\n') };
+    }
+
+    function updatePreview() {
+      const catId = category.value === 'pekerjaan' ? 'Pekerjaan' : 'Karya';
+      previewCat.textContent = catId;
+      previewPlatform.textContent = platform.value.trim() || 'Web';
+      previewTitle.textContent = titleId.value.trim() || 'Judul Proyek Baru';
+      previewSummary.textContent =
+        summaryId.value.trim() || 'Ringkasan singkat proyek akan tampil di sini secara langsung saat Anda mengetik.';
+
+      const tags = (tagsInput.value || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      previewTags.innerHTML = (tags.length ? tags : [platform.value.trim() || 'Web'])
+        .map((t) => `<span class="tag">${t.replace(/</g, '&lt;')}</span>`)
+        .join('');
+
+      const { snippet } = buildProjectSnippet();
+      generatedCode.textContent = snippet;
+    }
+
+    titleId.addEventListener('input', () => {
+      if (!slugTouched) {
+        slugInput.value = slugify(titleId.value);
+      }
+      updatePreview();
+    });
+
+    slugInput.addEventListener('input', () => {
+      slugTouched = slugInput.value.trim().length > 0;
+      updatePreview();
+    });
+
+    [
+      titleEn,
+      category,
+      platform,
+      roleId,
+      roleEn,
+      liveUrl,
+      repoUrl,
+      tagsInput,
+      summaryId,
+      summaryEn,
+      descId,
+      descEn,
+      highlightsId,
+      highlightsEn,
+    ].forEach((input) => input.addEventListener('input', updatePreview));
+
+    imageFile.addEventListener('change', () => {
+      const file = imageFile.files && imageFile.files[0];
+      selectedFile = file || null;
+      selectedFileBase64 = '';
+      if (!file) {
+        previewImg.classList.add('hidden');
+        previewEmpty.classList.remove('hidden');
+        updatePreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        previewImg.src = result;
+        previewImg.classList.remove('hidden');
+        previewEmpty.classList.add('hidden');
+        const commaIdx = result.indexOf(',');
+        selectedFileBase64 = commaIdx !== -1 ? result.slice(commaIdx + 1) : '';
+        updatePreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status-box ${type || ''}`;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    copyCodeBtn.addEventListener('click', async () => {
+      const { snippet } = buildProjectSnippet();
+      try {
+        await navigator.clipboard.writeText(snippet);
+        showStatus('Kode TypeScript berhasil disalin! Tempelkan ke dalam array projects di src/data/projects.ts.', 'success');
+      } catch {
+        showStatus('Gagal menyalin otomatis. Anda bisa menyalin langsung dari kotak "Kode yang Dihasilkan".', 'error');
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!titleId.value.trim() || !slugInput.value.trim() || !summaryId.value.trim()) {
+        showStatus('Mohon lengkapi minimal Judul Proyek (ID), Slug URL, dan Ringkasan Singkat (ID).', 'error');
+        return;
+      }
+
+      const token = ghToken.value.trim();
+      if (!token) {
+        showStatus('Masukkan GitHub Personal Access Token terlebih dahulu, atau gunakan tombol "Salin Kode TypeScript".', 'error');
+        return;
+      }
+
+      if (rememberToken.checked) {
+        localStorage.setItem(TOKEN_KEY, token);
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
+      }
+
+      const { slug, imagePath, snippet } = buildProjectSnippet();
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      };
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Mengunggah ke GitHub...';
+      showStatus('Menghubungkan ke repositori GitHub...', '');
+
+      try {
+        // 1. Upload image if provided
+        if (selectedFile && selectedFileBase64 && imagePath) {
+          const imgRepoPath = `public${imagePath}`;
+          const imgApiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${imgRepoPath}`;
+          let existingImgSha = undefined;
+          const checkImg = await fetch(imgApiUrl, { headers });
+          if (checkImg.ok) {
+            const imgData = await checkImg.json();
+            existingImgSha = imgData.sha;
+          }
+          const uploadRes = await fetch(imgApiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({
+              message: `Add project image ${slug}`,
+              content: selectedFileBase64,
+              ...(existingImgSha ? { sha: existingImgSha } : {}),
+            }),
+          });
+          if (!uploadRes.ok) {
+            const err = await uploadRes.json().catch(() => ({}));
+            throw new Error(`Gagal mengunggah gambar: ${err.message || uploadRes.status}`);
+          }
+        }
+
+        // 2. Read current src/data/projects.ts from GitHub
+        const projectsApiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/src/data/projects.ts`;
+        const getRes = await fetch(projectsApiUrl, { headers });
+        if (!getRes.ok) {
+          const err = await getRes.json().catch(() => ({}));
+          throw new Error(`Gagal membaca src/data/projects.ts: ${err.message || getRes.status}`);
+        }
+        const fileData = await getRes.json();
+        const currentContent = base64ToUtf8(fileData.content);
+
+        let updatedContent = '';
+        if (insertPos.value === 'top') {
+          const marker = 'export const projects: ProjectItem[] = [';
+          const idx = currentContent.indexOf(marker);
+          if (idx === -1) throw new Error('Struktur array projects tidak ditemukan di src/data/projects.ts.');
+          const insertAt = idx + marker.length;
+          updatedContent = currentContent.slice(0, insertAt) + '\n' + snippet + currentContent.slice(insertAt);
+        } else {
+          const endMarker = '\n];\n\nexport const categories';
+          const idx = currentContent.indexOf(endMarker);
+          if (idx === -1) throw new Error('Penutup array projects tidak ditemukan di src/data/projects.ts.');
+          updatedContent = currentContent.slice(0, idx) + '\n' + snippet + currentContent.slice(idx);
+        }
+
+        // 3. Commit updated projects.ts
+        const putRes = await fetch(projectsApiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: `Add portfolio project: ${titleId.value.trim()}`,
+            content: utf8ToBase64(updatedContent),
+            sha: fileData.sha,
+          }),
+        });
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(`Gagal menyimpan proyek ke GitHub: ${err.message || putRes.status}`);
+        }
+
+        showStatus(
+          `Berhasil dipublikasikan ke GitHub! GitHub Actions sedang membangun ulang website Anda (tunggu ±1 menit lalu cek beranda).`,
+          'success'
+        );
+      } catch (err) {
+        showStatus(err instanceof Error ? err.message : 'Terjadi kesalahan saat mengunggah ke GitHub.', 'error');
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'Simpan & Publikasikan ke GitHub';
+      }
+    });
+
+    updatePreview();
+  })();
+</script>
