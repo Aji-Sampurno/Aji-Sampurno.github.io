@@ -13,31 +13,27 @@ const t = getTranslations(lang);
 ---
 
 <section class="hero pro-hero">
-  <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container">
     <div class="pro-hero-layout">
       <div class="pro-hero-copy">
         {profile.availability.active && (
-          <div class="pro-status-badge">
+          <div class="pro-status-line">
             <span class="status-dot" aria-hidden="true"></span>
             <span>{profile.availability.label[lang]}</span>
           </div>
         )}
 
-        <p class="pro-eyebrow">
-          {profile.role[lang]} &mdash; {profile.location[lang]}
+        <h1 class="pro-title">{profile.name}</h1>
+        <p class="pro-role">
+          {profile.role[lang]} <span class="pro-sep" aria-hidden="true">/</span> {profile.location[lang]}
         </p>
-
-        <h1 class="pro-title">
-          {profile.greeting[lang]} <span class="pro-title-serif">{profile.name}.</span>
-        </h1>
 
         <p class="pro-bio">{profile.bio[lang]}</p>
 
         <div class="hero-actions">
           <a href="#work" class="btn btn-primary">
             <span>{t.hero.viewWork}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a href="#contact" class="btn btn-secondary">{t.hero.contactMe}</a>
         </div>
@@ -66,28 +62,25 @@ const t = getTranslations(lang);
             src={withBase(profile.avatar)}
             alt={profile.name}
             class="pro-portrait-img"
-            width="420"
-            height="420"
+            width="360"
+            height="360"
             loading="eager"
           />
-          <div class="pro-portrait-caption">
-            <div>
-              <div class="pro-caption-name">{profile.name}</div>
-              <div class="pro-caption-sub">{profile.role[lang]}</div>
-            </div>
-            <span class="pro-caption-loc">{profile.location[lang]}</span>
-          </div>
         </div>
       </div>
     </div>
 
-    <div class="pro-metrics-bar">
-      {profile.quickStats.map((stat) => (
-        <div class="pro-metric">
-          <div class="pro-metric-value">{stat.value}</div>
-          <div class="pro-metric-label">{stat.label[lang]}</div>
-        </div>
-      ))}
+    <div class="pro-clients-strip">
+      <span class="pro-clients-label">
+        {lang === 'id' ? 'Karya & Klien' : 'Products & Clients'}
+      </span>
+      <div class="pro-clients-list">
+        <span>Kenara</span>
+        <span>KiminaraTech</span>
+        <span>GooProper</span>
+        <span>Java Batik Gallery</span>
+        <span>Angela Tan</span>
+      </div>
     </div>
   </div>
 </section>
