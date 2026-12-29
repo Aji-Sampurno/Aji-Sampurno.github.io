@@ -293,12 +293,13 @@ button {
 .pro-hero-layout {
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
-  align-items: end;
+  align-items: stretch;
   gap: 32px;
 }
 
 .pro-hero-copy {
-  padding-bottom: 72px;
+  padding-top: 32px;
+  padding-bottom: 64px;
   position: relative;
   z-index: 3;
 }
@@ -382,7 +383,7 @@ button {
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
-  padding: 12px 12px 0 0;
+  padding: 0 12px 0 0;
 }
 
 .pro-portrait-orbit {
@@ -450,59 +451,72 @@ button {
 .floating-lang {
   position: absolute;
   z-index: 4;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--text-muted);
-  white-space: nowrap;
+  color: var(--lang-color, var(--text));
+  box-shadow: var(--shadow-sm);
   animation: lang-float 5.5s ease-in-out infinite;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.floating-lang-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.floating-lang:hover {
+  border-color: var(--border-strong);
 }
 
 .floating-lang-1 {
-  top: 24px;
-  left: 16px;
+  top: 26px;
+  left: 34px;
   animation-delay: 0s;
 }
 
 .floating-lang-2 {
-  top: 48px;
-  right: 4px;
-  animation-delay: -1.2s;
+  top: 10px;
+  right: 52px;
+  animation-delay: -0.9s;
 }
 
 .floating-lang-3 {
-  bottom: 138px;
-  left: -8px;
-  animation-delay: -2.4s;
+  top: 86px;
+  right: 6px;
+  animation-delay: -1.8s;
 }
 
 .floating-lang-4 {
-  bottom: 92px;
-  right: -4px;
-  animation-delay: -3.2s;
+  top: 112px;
+  left: 8px;
+  animation-delay: -2.6s;
 }
 
 .floating-lang-5 {
-  top: 130px;
-  right: -12px;
-  animation-delay: -4s;
+  top: 174px;
+  right: -6px;
+  animation-delay: -3.4s;
+}
+
+.floating-lang-6 {
+  bottom: 158px;
+  left: -4px;
+  animation-delay: -4.1s;
+}
+
+.floating-lang-7 {
+  bottom: 112px;
+  right: 0;
+  animation-delay: -4.8s;
+}
+
+.floating-lang-8 {
+  bottom: 72px;
+  left: 16px;
+  animation-delay: -5.2s;
 }
 
 @keyframes lang-float {
@@ -969,7 +983,8 @@ button {
   }
 
   .pro-hero-copy {
-    padding-bottom: 48px;
+    padding-top: 8px;
+    padding-bottom: 36px;
   }
 
   .pro-hero-visual {
@@ -992,33 +1007,54 @@ button {
   }
 
   .floating-lang {
-    font-size: 0.64rem;
-    padding: 3px 9px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .floating-lang svg {
+    width: 15px;
+    height: 15px;
   }
 
   .floating-lang-1 {
-    top: 12px;
-    left: 4px;
+    top: 16px;
+    left: 20px;
   }
 
   .floating-lang-2 {
-    top: 28px;
-    right: 0;
+    top: 6px;
+    right: 34px;
   }
 
   .floating-lang-3 {
-    bottom: 96px;
-    left: -6px;
+    top: 62px;
+    right: 4px;
   }
 
   .floating-lang-4 {
-    bottom: 62px;
-    right: -4px;
+    top: 82px;
+    left: 4px;
   }
 
   .floating-lang-5 {
-    top: 94px;
-    right: -8px;
+    top: 126px;
+    right: -4px;
+  }
+
+  .floating-lang-6 {
+    bottom: 112px;
+    left: -4px;
+  }
+
+  .floating-lang-7 {
+    bottom: 78px;
+    right: 2px;
+  }
+
+  .floating-lang-8 {
+    bottom: 48px;
+    left: 12px;
   }
 
   .experience-item {

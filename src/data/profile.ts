@@ -64,7 +64,7 @@ export const profile: ProfileData = {
     en: 'Indonesia',
   },
   availability: {
-    active: true,
+    active: false,
     label: {
       id: 'Tersedia untuk proyek & kolaborasi',
       en: 'Available for projects & collaboration',
@@ -97,11 +97,14 @@ export const profile: ProfileData = {
     },
   ],
   floatingLanguages: [
+    { name: 'Flutter', color: '#54c5f8' },
     { name: 'Kotlin', color: '#7f52ff' },
-    { name: 'TypeScript', color: '#3178c6' },
-    { name: 'JavaScript', color: '#f7df1e' },
+    { name: 'Swift', color: '#f05138' },
+    { name: 'C++', color: '#659ad2' },
+    { name: 'Python', color: '#ffd43b' },
+    { name: 'Astro', color: '#ff5d01' },
     { name: 'PHP', color: '#8993be' },
-    { name: 'HTML / CSS', color: '#38bdf8' },
+    { name: 'Laravel', color: '#ff2d20' },
   ],
   aboutParagraphs: {
     id: [
@@ -116,15 +119,15 @@ export const profile: ProfileData = {
   skillGroups: [
     {
       title: { id: 'Pengembangan Web', en: 'Web Development' },
-      items: ['Web Application', 'E-Commerce', 'Responsive UI', 'Astro / Modern Web', 'SEO & Performa'],
+      items: ['Astro', 'PHP', 'Laravel', 'Responsive UI', 'E-Commerce'],
     },
     {
-      title: { id: 'Pengembangan Mobile', en: 'Mobile Development' },
-      items: ['Android Apps', 'Google Play Publishing', 'UI/UX Mobile'],
+      title: { id: 'Mobile & Bahasa Pemrograman', en: 'Mobile & Languages' },
+      items: ['Flutter', 'Kotlin', 'Swift', 'C++', 'Python'],
     },
     {
       title: { id: 'Alur Kerja & Deployment', en: 'Workflow & Deployment' },
-      items: ['Git & GitHub', 'GitHub Pages', 'CI/CD', 'Multi-subdomain Architecture'],
+      items: ['Git & GitHub', 'GitHub Pages', 'Google Play Publishing', 'CI/CD'],
     },
   ],
   experience: [

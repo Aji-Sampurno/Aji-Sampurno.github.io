@@ -16,13 +16,6 @@ const t = getTranslations(lang);
   <div class="container">
     <div class="pro-hero-layout">
       <div class="pro-hero-copy">
-        {profile.availability.active && (
-          <div class="pro-status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>{profile.availability.label[lang]}</span>
-          </div>
-        )}
-
         <h1 class="pro-title">{profile.name}</h1>
         <p class="pro-role">
           {profile.role[lang]} <span class="pro-sep" aria-hidden="true">/</span> {profile.location[lang]}
@@ -103,9 +96,57 @@ const t = getTranslations(lang);
           </div>
 
           {profile.floatingLanguages.map((langItem, idx) => (
-            <span class={`floating-lang floating-lang-${idx + 1}`}>
-              <span class="floating-lang-dot" style={`background-color: ${langItem.color};`} aria-hidden="true"></span>
-              <span>{langItem.name}</span>
+            <span
+              class={`floating-lang floating-lang-${idx + 1}`}
+              title={langItem.name}
+              aria-label={langItem.name}
+              style={`--lang-color: ${langItem.color};`}
+            >
+              {langItem.name === 'Flutter' && (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" />
+                </svg>
+              )}
+              {langItem.name === 'Kotlin' && (
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M24 24H0V0h24L12 12Z" />
+                </svg>
+              )}
+              {langItem.name === 'Swift' && (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M21.985 16.519c-.109.166-.226.329-.349.49 1.158 2.416.849 4.539-.179 4.896-.002.002-.005.002-.007.003-.758.268-1.855-.193-2.999-.971a9.89 9.89 0 0 1-5.654 1.773C6.891 22.71 2.025 18.234 1 12.633c1.908 2.075 4.492 3.553 7.423 3.912 3.047.375 5.959-.386 8.211-1.936-2.971-.312-6.113-1.693-8.842-4.103C4.88 7.934 3.165 4.977 2.517 2.13c2.495 2.453 5.512 4.568 8.81 5.963-1.454-1.57-2.805-3.428-3.829-5.519 2.717 2.248 5.664 4.139 8.705 5.388a12.765 12.765 0 0 0-1.958-4.72c4.483 2.587 7.624 7.163 7.74 13.277z" />
+                </svg>
+              )}
+              {langItem.name === 'C++' && (
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11.5 16.5A5.5 5.5 0 1 1 11.5 7.5" />
+                  <path d="M14.5 10v4M12.5 12h4M19.5 10v4M17.5 12h4" />
+                </svg>
+              )}
+              {langItem.name === 'Python' && (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85c.578 0 1.046.47 1.046 1.052 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.051 0-.582.467-1.052 1.046-1.052zm3.372 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85c-.578 0-1.046-.47-1.046-1.052 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.051 0 .582-.467 1.052-1.046 1.052z" />
+                </svg>
+              )}
+              {langItem.name === 'Astro' && (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.043.166zM4.2 14.953s2.912-1.415 5.832-1.415l2.2-6.814c.082-.33.324-.555.6-.555s.518.225.6.555l2.2 6.814c3.452 0 5.832 1.415 5.832 1.415L16.535 1.498C16.394 1.104 16.058.85 15.654.85H9.978c-.404 0-.74.254-.881.648L4.2 14.953z" />
+                </svg>
+              )}
+              {langItem.name === 'PHP' && (
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174h-.746l-.704 3.625H9.74l1.23-6.327h1.374l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.748zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zm-2.595-1.382h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z" />
+                </svg>
+              )}
+              {langItem.name === 'Laravel' && (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7.5 7 5l4 2.5v5L7 15l-4-2.5v-5Z" />
+                  <path d="M3 7.5 7 10l4-2.5M7 10v5" />
+                  <path d="M11 12.5 15 10l6 3.5-4 2.5-6-3.5Z" />
+                  <path d="M11 12.5v5l6 3.5 4-2.5v-5" />
+                  <path d="M17 16v5" />
+                </svg>
+              )}
             </span>
           ))}
         </div>
