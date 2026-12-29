@@ -49,20 +49,21 @@ import { getHomePath, withBase } from '../utils/paths';
               <div class="field">
                 <label for="category">Kategori *</label>
                 <select id="category">
-                  <option value="karya">Karya (Personal Work)</option>
+                  <option value="karya">Karya Program (Web / App)</option>
                   <option value="pekerjaan">Pekerjaan (Client Work)</option>
+                  <option value="kreatif">Karya Non-Program (Desain / Foto / Tulisan / Kreatif)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="platform">Platform *</label>
-                <input id="platform" type="text" required value="Web" placeholder="Web / Android / iOS" />
+                <label for="platform">Platform / Media *</label>
+                <input id="platform" type="text" required value="Web" placeholder="Web / Android / Desain / Foto / Video / Tulisan" />
               </div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="role-id">Peran (ID) *</label>
-                <input id="role-id" type="text" required value="Web Developer" placeholder="Web Developer / Mobile Developer" />
+                <input id="role-id" type="text" required value="Web Developer" placeholder="Developer / Desainer / Fotografer / Penulis" />
               </div>
               <div class="field">
                 <label for="role-en">Peran (EN) <span class="field-opt">(opsional)</span></label>
@@ -72,8 +73,8 @@ import { getHomePath, withBase } from '../utils/paths';
 
             <div class="field-row">
               <div class="field">
-                <label for="live-url">Link Website / Play Store</label>
-                <input id="live-url" type="url" placeholder="https://contoh.com" />
+                <label for="live-url">Link Karya / Situs / Play Store <span class="field-opt">(opsional)</span></label>
+                <input id="live-url" type="url" placeholder="https://contoh.com (boleh dikosongkan)" />
               </div>
               <div class="field">
                 <label for="repo-url">Link GitHub <span class="field-opt">(opsional)</span></label>
@@ -82,8 +83,8 @@ import { getHomePath, withBase } from '../utils/paths';
             </div>
 
             <div class="field">
-              <label for="tags">Tag / Teknologi (pisah dengan koma) *</label>
-              <input id="tags" type="text" required placeholder="Flutter, Android, Firebase" />
+              <label for="tags">Tag / Alat / Media (pisah dengan koma) *</label>
+              <input id="tags" type="text" required placeholder="Contoh: Flutter, Android atau Fotografi, Lightroom, Desain Grafis" />
             </div>
           </div>
 
@@ -547,13 +548,18 @@ import { getHomePath, withBase } from '../utils/paths';
       return ['png', 'jpg', 'jpeg', 'webp'].includes(ext) ? ext : 'png';
     }
 
+    function getCategoryLabels(cat) {
+      if (cat === 'pekerjaan') return { id: 'Pekerjaan', en: 'Client Work' };
+      if (cat === 'kreatif') return { id: 'Non-Program', en: 'Non-Code' };
+      return { id: 'Karya', en: 'Personal Work' };
+    }
+
     function buildProjectSnippet() {
       const tId = titleId.value.trim() || 'Judul Proyek Baru';
       const tEn = titleEn.value.trim() || tId;
       const slug = slugInput.value.trim() || slugify(tId) || 'proyek-baru';
       const cat = category.value;
-      const catId = cat === 'pekerjaan' ? 'Pekerjaan' : 'Karya';
-      const catEn = cat === 'pekerjaan' ? 'Client Work' : 'Personal Work';
+      const { id: catId, en: catEn } = getCategoryLabels(cat);
       const plat = platform.value.trim() || 'Web';
       const rId = roleId.value.trim() || 'Web Developer';
       const rEn = roleEn.value.trim() || rId;
@@ -631,7 +637,7 @@ import { getHomePath, withBase } from '../utils/paths';
     }
 
     function updatePreview() {
-      const catId = category.value === 'pekerjaan' ? 'Pekerjaan' : 'Karya';
+      const { id: catId } = getCategoryLabels(category.value);
       previewCat.textContent = catId;
       previewPlatform.textContent = platform.value.trim() || 'Web';
       previewTitle.textContent = titleId.value.trim() || 'Judul Proyek Baru';

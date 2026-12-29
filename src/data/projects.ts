@@ -1,6 +1,6 @@
 import type { LocalizedText } from './profile';
 
-export type ProjectCategory = 'karya' | 'pekerjaan';
+export type ProjectCategory = 'karya' | 'pekerjaan' | 'kreatif';
 
 export interface ProjectItem {
   slug: string;
@@ -312,4 +312,5 @@ export const projects: ProjectItem[] = [
 export const categories: { id: ProjectCategory; label: LocalizedText }[] = [
   { id: 'karya', label: { id: 'Karya', en: 'Personal Work' } },
   { id: 'pekerjaan', label: { id: 'Pekerjaan', en: 'Client Work' } },
+  { id: 'kreatif', label: { id: 'Non-Program', en: 'Non-Code' } },
 ];
