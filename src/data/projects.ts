@@ -307,6 +307,45 @@ export const projects: ProjectItem[] = [
     liveUrl: 'https://textile.javabatikgallery.com/',
     featured: true,
   },
+  {
+    slug: 'cerita-kebun-nara',
+    title: {
+      id: 'Cerita Kebun Nara',
+      en: 'Cerita Kebun Nara',
+    },
+    summary: {
+      id: 'Dokumentasi fotografi dan cerita keseharian merawat kehidupan kebun rumah di Instagram @ceritakebunnara.',
+      en: 'Photography journal documenting everyday life and home gardening stories on Instagram @ceritakebunnara.',
+    },
+    description: {
+      id: [
+        'Cerita Kebun Nara adalah ruang dokumentasi visual di luar dunia pemrograman yang merekam kehidupan sehari-hari di kebun rumah—mulai dari pertumbuhan tanaman, buah-buahan, hingga detail kecil alam sekitar.',
+        'Dibagikan secara berkala melalui Instagram @ceritakebunnara sebagai catatan perjalanan berkebun dan eksplorasi fotografi makro serta cahaya alami.',
+      ],
+      en: [
+        'Cerita Kebun Nara is a visual journal outside of software engineering documenting everyday life in a home garden—from growing plants and homegrown produce to quiet details of nature.',
+        'Shared regularly on Instagram @ceritakebunnara as a personal gardening diary and exploration of natural-light and close-up photography.',
+      ],
+    },
+    category: 'kreatif',
+    categoryLabel: { id: 'Non-Program', en: 'Non-Code' },
+    platform: 'Fotografi / Instagram',
+    role: { id: 'Fotografer & Penulis', en: 'Photographer & Storyteller' },
+    tags: ['Fotografi', 'Kebun Rumah', 'Instagram'],
+    highlights: {
+      id: [
+        'Dokumentasi visual perkembangan tanaman dan kehidupan kebun rumah.',
+        'Eksplorasi komposisi fotografi alam dengan pencahayaan natural.',
+      ],
+      en: [
+        'Visual documentation of home gardening and plant growth.',
+        'Exploration of natural-light and close-up nature photography.',
+      ],
+    },
+    accent: ['#15803d', '#0f766e'],
+    liveUrl: 'https://www.instagram.com/ceritakebunnara',
+    featured: true,
+  },
 ];
 
 export const categories: { id: ProjectCategory; label: LocalizedText }[] = [
