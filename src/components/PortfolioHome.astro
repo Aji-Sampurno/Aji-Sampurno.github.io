@@ -214,8 +214,10 @@ const primaryHeroTech = profile.floatingLanguages.filter((item) =>
                   class="project-thumb-placeholder"
                   style={`background: linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]});`}
                 >
-                  <span class="project-thumb-badge">{project.categoryLabel[lang]}</span>
-                  <span class="project-thumb-badge">{project.platform}</span>
+                  <div class="placeholder-inner">
+                    <span class="project-thumb-badge">{project.categoryLabel[lang]} · {project.platform}</span>
+                    <div class="placeholder-title">{project.title[lang]}</div>
+                  </div>
                 </div>
               )}
             </a>

@@ -342,6 +342,7 @@ export const projects: ProjectItem[] = [
         'Exploration of natural-light and close-up nature photography.',
       ],
     },
+    image: '/images/projects/cerita-kebun-nara.svg',
     accent: ['#15803d', '#0f766e'],
     liveUrl: 'https://www.instagram.com/ceritakebunnara',
     featured: true,

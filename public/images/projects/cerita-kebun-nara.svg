@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b2318"/>
+      <stop offset="55%" stop-color="#123524"/>
+      <stop offset="100%" stop-color="#0a1f1c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.2" cy="0.18" r="0.6">
+      <stop offset="0%" stop-color="#a7f3d0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ecfdf5" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#sun)"/>
+
+  <!-- Decorative Botanical Leaves Background -->
+  <path d="M-20 430 C 40 310, 140 280, 210 340 C 140 410, 60 440, -20 430 Z" fill="#10b981" fill-opacity="0.14"/>
+  <path d="M620 40 C 690 -10, 770 30, 820 120 C 730 140, 650 110, 620 40 Z" fill="#34d399" fill-opacity="0.12"/>
+
+  <!-- Editorial Instagram Gallery Card -->
+  <rect x="76" y="48" width="648" height="404" rx="20" fill="#0d1b15" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Profile Header -->
+  <circle cx="148" cy="112" r="32" fill="#f5f0e1" stroke="#34d399" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Mini Botanical Crest Inside Avatar -->
+  <path d="M148 130 C 148 112, 148 104, 148 94" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+  <path d="M148 114 C 136 110, 134 98, 144 96 C 147 102, 148 108, 148 114 Z" fill="#22c55e" fill-opacity="0.85"/>
+  <path d="M148 108 C 160 104, 162 94, 152 92 C 149 98, 148 103, 148 108 Z" fill="#15803d"/>
+
+  <text x="198" y="104" fill="#ecfdf5" font-family="system-ui, sans-serif" font-size="18" font-weight="700">@ceritakebunnara</text>
+  <text x="198" y="126" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13">Cerita Kebun Nara · Fotografi Kehidupan Kebun Rumah</text>
+  <rect x="572" y="96" width="116" height="32" rx="16" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="630" y="116" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Instagram ↗</text>
+
+  <line x1="112" y1="164" x2="688" y2="164" stroke="#34d399" stroke-opacity="0.16"/>
+
+  <!-- 3 Square Photo Gallery Tiles -->
+  <!-- Tile 1: Citrus / Limes -->
+  <rect x="112" y="188" width="176" height="226" rx="14" fill="#143322" stroke="#34d399" stroke-opacity="0.24"/>
+  <circle cx="176" cy="276" r="34" fill="#22c55e" fill-opacity="0.45"/>
+  <circle cx="222" cy="306" r="30" fill="#84cc16" fill-opacity="0.42"/>
+  <path d="M168 232 C 186 218, 214 222, 224 240 C 204 248, 182 246, 168 232 Z" fill="#4ade80" fill-opacity="0.55"/>
+  <rect x="130" y="366" width="94" height="8" rx="4" fill="#d1fae5" fill-opacity="0.7"/>
+  <rect x="130" y="382" width="62" height="6" rx="3" fill="#6ee7b7" fill-opacity="0.45"/>
+
+  <!-- Tile 2: Morning Dew Leaf -->
+  <rect x="312" y="188" width="176" height="226" rx="14" fill="#102c22" stroke="#34d399" stroke-opacity="0.24"/>
+  <path d="M344 336 C 350 250, 412 220, 456 232 C 448 302, 408 338, 344 336 Z" fill="#10b981" fill-opacity="0.48"/>
+  <path d="M346 334 C 382 296, 416 268, 452 236" stroke="#a7f3d0" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="404" cy="264" r="4" fill="#ecfdf5" fill-opacity="0.75"/>
+  <circle cx="382" cy="296" r="3" fill="#ecfdf5" fill-opacity="0.6"/>
+  <rect x="330" y="366" width="108" height="8" rx="4" fill="#d1fae5" fill-opacity="0.7"/>
+  <rect x="330" y="382" width="74" height="6" rx="3" fill="#6ee7b7" fill-opacity="0.45"/>
+
+  <!-- Tile 3: Terracotta & Sprout -->
+  <rect x="512" y="188" width="176" height="226" rx="14" fill="#1b2b20" stroke="#34d399" stroke-opacity="0.24"/>
+  <path d="M566 300 H634 L624 342 H576 Z" fill="#c2410c" fill-opacity="0.65"/>
+  <rect x="560" y="290" width="80" height="12" rx="4" fill="#ea580c" fill-opacity="0.7"/>
+  <path d="M600 290 V248" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M600 264 C 578 258, 574 238, 594 236 C 599 245, 600 255, 600 264 Z" fill="#4ade80" fill-opacity="0.7"/>
+  <path d="M600 256 C 622 250, 626 232, 606 230 C 601 239, 600 248, 600 256 Z" fill="#22c55e" fill-opacity="0.75"/>
+  <rect x="530" y="366" width="88" height="8" rx="4" fill="#d1fae5" fill-opacity="0.7"/>
+  <rect x="530" y="382" width="66" height="6" rx="3" fill="#6ee7b7" fill-opacity="0.45"/>
+</svg>
